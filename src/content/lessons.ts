@@ -1,16 +1,7 @@
-import type { LessonDefinition } from "@/types/lesson";
-export const lessons: readonly LessonDefinition[] = [
-  {
-    slug: "sorting/insertion-sort",
-    title: "Insertion sort",
-    summary: "Put each number in its place, just like sorting a hand of cards.",
-    estimatedMinutes: 15,
-    tags: ["Sorting", "Start here"],
-    learningObjectives: [
-      "Trace comparisons and shifts",
-      "Explain the sorted prefix",
-    ],
-  },
+import type { LessonDefinition } from "../types/lesson";
+import { insertionSortLesson } from "./insertion-sort";
+import { validateLessons } from "../lib/lesson-registry";
+const upcoming: readonly LessonDefinition[] = [
   {
     slug: "data-structures/stacks",
     title: "Stacks",
@@ -53,3 +44,9 @@ export const lessons: readonly LessonDefinition[] = [
   challenges: [],
   provenance: [],
 }));
+
+export const lessons: readonly LessonDefinition[] = [
+  insertionSortLesson,
+  ...upcoming,
+];
+validateLessons(lessons);

@@ -91,7 +91,7 @@ export default function Home() {
         <p className="section-intro">
           Five foundational topics. Plenty of room to experiment.
           <br />
-          Lessons and interactive challenges are on their way.
+          Start with insertion sort. More lessons are on their way.
         </p>
         <ModuleCatalogue />
       </section>

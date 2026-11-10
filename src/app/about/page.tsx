@@ -22,15 +22,15 @@ export default function About() {
       <h2>Built around the computer science</h2>
       <p>
         Algorithm engines are separate from the interface. The same tested steps
-        will power visualizations and challenges. Complexity explanations will
-        make assumptions explicit and distinguish educational operation counts
-        from wall-clock performance.
+        power the insertion-sort visualizer and challenge. Complexity
+        explanations will make assumptions explicit and distinguish educational
+        operation counts from wall-clock performance.
       </p>
       <h2>Where we are now</h2>
       <p>
-        This first checkpoint includes the site foundation, planned module
-        catalogue, and a tested insertion-sort event generator. Lessons, games,
-        quizzes, and saved progress are still upcoming.
+        The insertion-sort lesson is ready, with step-by-step playback, custom
+        inputs, Sorting Detective, and a six-question quiz. Stacks, queues,
+        circular queues, binary search, and saved progress are still upcoming.
       </p>
       <h2>Privacy and access</h2>
       <p>

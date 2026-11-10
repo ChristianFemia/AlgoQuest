@@ -14,9 +14,9 @@ export default function Learn() {
       <div className="notice">
         <strong>A work in progress, with a clear direction.</strong>
         <p>
-          These modules are upcoming. Insertion sort is the first lesson in
-          development; interactive lessons and progress tracking are not
-          available yet.
+          Insertion sort is ready: explore the lesson, try the visualizer, and
+          test your understanding. The other modules and saved progress are
+          still upcoming.
         </p>
       </div>
       <ModuleCatalogue headingLevel={2} />

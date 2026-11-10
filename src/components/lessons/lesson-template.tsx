@@ -1,0 +1,129 @@
+import Link from "next/link";
+import type { LessonDefinition } from "@/types/lesson";
+import { InsertionSortVisualizer } from "@/components/visualizers/insertion-sort-visualizer";
+import { SortingDetective } from "@/components/games/sorting-detective";
+import { InsertionSortAnalysis } from "./insertion-sort-analysis";
+import { LessonQuiz } from "./lesson-quiz";
+// Explicit trusted component registries. Lesson text cannot execute source code.
+const visualizers = { "insertion-sort": InsertionSortVisualizer };
+const analyses = { "insertion-sort": InsertionSortAnalysis };
+const games = { "sorting-detective": SortingDetective };
+export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
+  const Visualizer =
+    lesson.visualizer && lesson.visualizer in visualizers
+      ? visualizers[lesson.visualizer as keyof typeof visualizers]
+      : null;
+  const Analysis =
+    lesson.visualizer && lesson.visualizer in analyses
+      ? analyses[lesson.visualizer as keyof typeof analyses]
+      : null;
+  return (
+    <main id="main" className="lesson-page">
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/learn">Learning path</Link>
+        <span aria-hidden="true">/</span>
+        <span>{lesson.title}</span>
+      </nav>
+      <header className="lesson-hero">
+        <div className="eyebrow">
+          {lesson.tags[0]} · {lesson.estimatedMinutes} min · Beginner-friendly
+        </div>
+        <h1>
+          {lesson.title}.<br />
+          <span>One step at a time.</span>
+        </h1>
+        <p className="page-intro">
+          {lesson.title}: {lesson.summary}
+        </p>
+        <nav className="lesson-jumps" aria-label="On this page">
+          <a href="#understand">01 Learn</a>
+          <a href="#experiment">02 Try</a>
+          <a href="#challenge">03 Play</a>
+          <a href="#quiz">04 Quiz</a>
+          <a href="#analysis">05 Go deeper</a>
+        </nav>
+      </header>
+      <div className="learning-goals">
+        <div>
+          <div className="eyebrow">By the end, you can…</div>
+          <ul>
+            {lesson.learningObjectives.map((objective) => (
+              <li key={objective}>{objective}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <div className="eyebrow">Before you start</div>
+          <p>{lesson.prerequisites.join(". ")}.</p>
+          <p>New words? The examples below explain each one.</p>
+        </div>
+      </div>
+      <section id="understand" className="lesson-section">
+        <div className="eyebrow">01 / Learn the idea</div>
+        {lesson.sections.map((section) => (
+          <div className="explanation-block" key={section.heading}>
+            <h2>{section.heading}</h2>
+            <p>{section.explanation}</p>
+            {section.example && (
+              <div className="worked-example">
+                <span className="eyebrow">Work through it</span>
+                <p>{section.example}</p>
+              </div>
+            )}
+            <ul className="terminology">
+              {section.terminology.map((term) => (
+                <li key={term}>{term}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+      <section id="experiment" className="lesson-section">
+        <div className="eyebrow">02 / Watch, then try</div>
+        <h2>Make the next step make sense.</h2>
+        <p className="lesson-intro">
+          Start with Next to inspect one action at a time. Try a new input and
+          watch the same rules work on different values.
+        </p>
+        {Visualizer && lesson.algorithm && (
+          <Visualizer pseudocode={lesson.algorithm.pseudocode} />
+        )}
+      </section>
+      <section id="challenge" className="lesson-section">
+        <div className="eyebrow">03 / Try a challenge</div>
+        <h2>You call the next move.</h2>
+        <p className="lesson-intro">
+          Use the ideas you’ve learned to predict what happens next.
+        </p>
+        {lesson.challenges.map((challenge) => {
+          const Game =
+            challenge.component in games
+              ? games[challenge.component as keyof typeof games]
+              : null;
+          return Game ? <Game key={challenge.id} /> : null;
+        })}
+      </section>
+      <section id="quiz" className="lesson-section">
+        <div className="eyebrow">04 / Check your understanding</div>
+        <h2>What’s clicking?</h2>
+        <p className="lesson-intro">
+          {lesson.quizzes.length} questions. Clear explanations. As many tries
+          as you need.
+        </p>
+        <LessonQuiz questions={lesson.quizzes} />
+      </section>
+      {Analysis && <Analysis lesson={lesson} />}
+      <section className="lesson-wrap">
+        <span aria-hidden="true">✳</span>
+        <div>
+          <h2>One idea, understood.</h2>
+          <p>
+            You’ve explored {lesson.title.toLowerCase()}. Revisit the examples,
+            experiment with a new input, or return to the learning path.
+          </p>
+        </div>
+        <Link href="/learn">Back to the path ↗</Link>
+      </section>
+    </main>
+  );
+}

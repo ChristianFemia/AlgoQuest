@@ -1,13 +1,12 @@
-# Next checkpoint: insertion-sort vertical slice
+# Next checkpoint: stacks and queues
 
-Review the foundation before starting this milestone.
+The insertion-sort vertical slice is implemented locally. Review its lesson, controls, input errors, prediction challenge, quiz feedback, and mobile layout before continuing.
 
-1. Add published-only nested lesson routing and validate registry content.
-2. Write objectives, a card-sorting analogy, a worked example, and accurate pseudocode.
-3. Build a reusable step player: play/pause, previous/next, reset, speed, and live status. Keep the held key and gap visible during shifts.
-4. Parse custom integer inputs with clear errors and enforce the engine cap. Reset playback safely when input changes.
-5. Add 5–8 quiz questions with correct/incorrect explanations and retries.
-6. Explain comparisons, shifts, stability, sorted-prefix invariant, and engine-versus-trace complexity.
-7. Verify key interactions, mobile layout, keyboard/reduced-motion behavior, deterministic playback, all quality gates, and update portfolio evidence.
+1. Implement pure stack, queue, and circular-queue engines with typed events.
+2. Explain LIFO/FIFO, push/pop/peek, enqueue/dequeue, front/rear conventions, full/empty states, and modulo wraparound.
+3. Reuse the lesson shell and quiz system; add trusted simulator components and register supported IDs.
+4. Add worked examples and 5–8 explained questions per topic.
+5. Test overflow, underflow, capacity one, repeated operations, and circular wraparound. Justify O(1) queue operations without repeated array shifts.
+6. Verify keyboard, mobile, and empty/error states; run lint, type checks, tests, build, and update portfolio evidence.
 
-Later: stacks/queues, two shared-engine games, local progress, binary search, approved GitHub/Vercel release, portfolio PDF. Optional expansions must not displace required work.
+Later: Queue Rescue, local progress, binary search, approved release, and portfolio PDF. The current Sorting Detective is a three-case lesson challenge; a richer game catalogue can follow once required modules are stable. No commits or pushes are part of this local checkpoint.

@@ -1,19 +1,19 @@
 # AlgoQuest
 
-A beginner-friendly 4DS3 portfolio exploring data structures and algorithms through clear explanations, real algorithm traces, and (in upcoming milestones) interactive lessons and games.
+A beginner-friendly 4DS3 portfolio exploring data structures and algorithms through clear explanations, real algorithm traces, and interactive lessons and games.
 
 Repository: [ChristianFemia/AlgoQuest](https://github.com/ChristianFemia/AlgoQuest) (currently private).
 
 ## Run locally
 
-Use Node.js 22 and npm. From this directory:
+Use Node.js 22.12+ and npm. From this directory:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Available routes: `/`, `/learn`, `/about`.
+Open http://localhost:3000. Available routes: `/`, `/learn`, `/about`, `/learn/sorting/insertion-sort`.
 
 ```sh
 npm run lint
@@ -23,17 +23,19 @@ npm run build
 npm start
 ```
 
-`npm run check` runs all four quality gates; `npm run test:watch` watches unit tests.
+`npm run format` formats source, and `npm run format:check` verifies it. `npm run check` runs all four quality gates; `npm run test:watch` watches unit tests.
 
 ## Current checkpoint
 
 - Responsive homepage, catalogue, shared navigation/footer, About page.
 - Clear upcoming labels; draft lessons are not linked as working activities.
-- Typed lesson definitions and five planned modules.
+- Validated lesson registry with one available lesson and four upcoming modules.
+- Insertion-sort lesson, worked examples, pseudocode, playback controls, custom integer inputs, and operation counts.
+- Three-case Sorting Detective challenge and six-question quiz with hints, explanations, and retries.
 - Pure insertion-sort generator with frozen event snapshots and unit tests.
 - CI workflow for lint, type checking, tests, and build (runs after an approved push).
 
-Not implemented yet: visualizer, interactive lessons, games, quizzes, progress storage, deployment. The homepage diagram is a labeled static illustration, not an interactive trace.
+Not implemented yet: other lessons, Queue Rescue, persistent progress storage, deployment. Quiz answers and challenge scores are session-only and reset on reload. The homepage diagram is a labeled static illustration, not an interactive trace.
 
 ## Architecture
 
@@ -55,7 +57,7 @@ No accounts, database, analytics, external fonts, or paid APIs. Future progress 
 
 ## Next milestone
 
-See `docs/next-milestone.md`. Review this checkpoint before implementing the insertion-sort player.
+See `docs/next-milestone.md`. The insertion-sort lesson is implemented locally; review it before moving on to stacks and queues.
 
 ## Deployment (later, with approval)
 

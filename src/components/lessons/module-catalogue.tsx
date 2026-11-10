@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { lessons } from "@/content/lessons";
 const symbols = ["↗", "▤", "→", "↻", "⌕"];
 export function ModuleCatalogue({
@@ -14,12 +15,26 @@ export function ModuleCatalogue({
             <span className="module-symbol" aria-hidden="true">
               {symbols[index]}
             </span>
-            <span className="status">Upcoming</span>
+            <span
+              className={`status ${lesson.reviewStatus === "published" ? "status-ready" : ""}`}
+            >
+              {lesson.reviewStatus === "published"
+                ? "Ready to explore"
+                : "Upcoming"}
+            </span>
           </div>
           <div className="eyebrow">
             {lesson.tags[0]} · {lesson.estimatedMinutes} min
           </div>
-          <Heading>{lesson.title}</Heading>
+          <Heading>
+            {lesson.reviewStatus === "published" ? (
+              <Link className="lesson-card-link" href={`/learn/${lesson.slug}`}>
+                {lesson.title} <span aria-hidden="true">↗</span>
+              </Link>
+            ) : (
+              lesson.title
+            )}
+          </Heading>
           <p>{lesson.summary}</p>
           <div className="card-bottom">
             <span>{String(index + 1).padStart(2, "0")} / Learning path</span>
