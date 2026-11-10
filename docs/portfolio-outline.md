@@ -13,3 +13,9 @@ Deadline in supplied guide: December 17, 2026, 11:59 p.m., course local time. Th
 9. Verified public GitHub and demo links; credits.
 
 Maintain evidence per milestone. Finish the site by December 9 and a complete PDF draft by December 14, preserving December 15–17 for final fixes and submission review.
+
+## Current links
+
+- Verified live demo: https://algo-quest-tau.vercel.app
+- Custom domain pending DNS verification: `algoquest.christianfemia.com`
+- Repository: https://github.com/ChristianFemia/AlgoQuest (currently private; make public with approval before final submission).

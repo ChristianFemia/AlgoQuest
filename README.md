@@ -4,6 +4,10 @@ A beginner-friendly 4DS3 portfolio exploring data structures and algorithms thro
 
 Repository: [ChristianFemia/AlgoQuest](https://github.com/ChristianFemia/AlgoQuest) (currently private).
 
+Live site: [AlgoQuest on Vercel](https://algo-quest-tau.vercel.app).
+
+Custom domain: `algoquest.christianfemia.com` — DNS propagation pending as reported by the owner; not yet verified.
+
 ## Run locally
 
 Use Node.js 22.12+ and npm. From this directory:
@@ -35,7 +39,7 @@ npm start
 - Pure insertion-sort generator with frozen event snapshots and unit tests.
 - CI workflow for lint, type checking, tests, and build (runs after an approved push).
 
-Not implemented yet: other lessons, Queue Rescue, persistent progress storage, deployment. Quiz answers and challenge scores are session-only and reset on reload. The homepage diagram is a labeled static illustration, not an interactive trace.
+Not implemented yet: other lessons, Queue Rescue, persistent progress storage. Quiz answers and challenge scores are session-only and reset on reload. The homepage diagram is a labeled static illustration, not an interactive trace.
 
 ## Architecture
 
@@ -57,8 +61,12 @@ No accounts, database, analytics, external fonts, or paid APIs. Future progress 
 
 ## Next milestone
 
-See `docs/next-milestone.md`. The insertion-sort lesson is implemented locally; review it before moving on to stacks and queues.
+See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Next: stacks and queues.
 
-## Deployment (later, with approval)
+## Deployment
 
-The GitHub repository is currently private. Make it public with approval when the portfolio is ready; keep the lockfile tracked. Import it into Vercel using the Next.js preset and this app as the project root. Use `npm run build`; no environment variables are required. Verify current free-plan eligibility/limits first. The project is linked to the private `ChristianFemia/AlgoQuest` repository. No deployment has been created. Making the repository public and deploying the site remain later approval steps.
+The owner configured the Vercel deployment at https://algo-quest-tau.vercel.app. On November 10, 2026, the homepage and insertion-sort lesson returned HTTP 200. A browser smoke check sorted `[3, 1]` into `[1, 3]`, showing one value comparison and one rightward shift, with no browser warnings or errors in that flow. See `docs/deployment.md`.
+
+The custom domain `algoquest.christianfemia.com` is awaiting DNS propagation according to the owner. Keep the verified Vercel URL in shared materials until the custom domain and its HTTPS certificate are checked.
+
+Build command: `npm run build`; framework: Next.js. No environment variables are required. The GitHub repository is currently private; public portfolio access remains a separate step requiring approval. Keep the lockfile tracked.
