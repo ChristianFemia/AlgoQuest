@@ -27,7 +27,11 @@ export type LessonDefinition = {
   quizzes: readonly QuizQuestion[];
   challenges: readonly {
     id: string;
-    component: "sorting-detective" | "queue-rescue";
+    component:
+      | "sorting-detective"
+      | "stack-prediction"
+      | "queue-rescue"
+      | "circular-queue-challenge";
     hints: readonly string[];
     successCondition: string;
     scoring: string;

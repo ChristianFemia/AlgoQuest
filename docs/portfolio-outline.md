@@ -16,6 +16,6 @@ Maintain evidence per milestone. Finish the site by December 9 and a complete PD
 
 ## Current links
 
-- Verified live demo: https://algo-quest-tau.vercel.app
-- Custom domain pending DNS verification: `algoquest.christianfemia.com`
+- Verified live demo: https://algoquest.christianfemia.com
+- Vercel fallback: https://algo-quest-tau.vercel.app
 - Repository: https://github.com/ChristianFemia/AlgoQuest (currently private; make public with approval before final submission).

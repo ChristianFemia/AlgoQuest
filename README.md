@@ -4,9 +4,7 @@ A beginner-friendly 4DS3 portfolio exploring data structures and algorithms thro
 
 Repository: [ChristianFemia/AlgoQuest](https://github.com/ChristianFemia/AlgoQuest) (currently private).
 
-Live site: [AlgoQuest on Vercel](https://algo-quest-tau.vercel.app).
-
-Custom domain: `algoquest.christianfemia.com` — DNS propagation pending as reported by the owner; not yet verified.
+Live site: [AlgoQuest](https://algoquest.christianfemia.com) ([Vercel fallback](https://algo-quest-tau.vercel.app)).
 
 ## Run locally
 
@@ -17,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Available routes: `/`, `/learn`, `/about`, `/learn/sorting/insertion-sort`.
+Open http://localhost:3000. Available routes: `/`, `/learn`, `/about`, `/learn/sorting/insertion-sort`, `/learn/data-structures/stacks`, `/learn/data-structures/queues`, `/learn/data-structures/circular-queues`.
 
 ```sh
 npm run lint
@@ -33,13 +31,15 @@ npm start
 
 - Responsive homepage, catalogue, shared navigation/footer, About page.
 - Clear upcoming labels; draft lessons are not linked as working activities.
-- Validated lesson registry with one available lesson and four upcoming modules.
+- Validated lesson registry with four available lessons and one upcoming module.
 - Insertion-sort lesson, worked examples, pseudocode, playback controls, custom integer inputs, and operation counts.
 - Three-case Sorting Detective challenge and six-question quiz with hints, explanations, and retries.
+- Stacks lesson with a card simulator, prediction challenge, and six-question quiz.
+- Queue lessons with FIFO and physical-storage views, wraparound, bounded history, capacity controls, challenges, and six-question quizzes.
 - Pure insertion-sort generator with frozen event snapshots and unit tests.
 - CI workflow for lint, type checking, tests, and build (runs after an approved push).
 
-Not implemented yet: other lessons, Queue Rescue, persistent progress storage. Quiz answers and challenge scores are session-only and reset on reload. The homepage diagram is a labeled static illustration, not an interactive trace.
+Not implemented yet: binary search, an expanded standalone game catalogue, and persistent progress storage. Queue Rescue currently appears as a lesson prediction exercise. Quiz answers and challenge scores are session-only and reset on reload. The homepage diagram is a labeled static illustration, not an interactive trace.
 
 ## Architecture
 
@@ -61,12 +61,12 @@ No accounts, database, analytics, external fonts, or paid APIs. Future progress 
 
 ## Next milestone
 
-See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Next: stacks and queues.
+See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Stacks, Queues, and Circular Queues are ready for local review. Binary search is next.
 
 ## Deployment
 
 The owner configured the Vercel deployment at https://algo-quest-tau.vercel.app. On November 10, 2026, the homepage and insertion-sort lesson returned HTTP 200. A browser smoke check sorted `[3, 1]` into `[1, 3]`, showing one value comparison and one rightward shift, with no browser warnings or errors in that flow. See `docs/deployment.md`.
 
-The custom domain `algoquest.christianfemia.com` is awaiting DNS propagation according to the owner. Keep the verified Vercel URL in shared materials until the custom domain and its HTTPS certificate are checked.
+On November 13, 2026, the custom domain returned HTTP 200 over verified HTTPS for the homepage and insertion-sort lesson. Use the custom domain as the primary portfolio link and the Vercel URL as a fallback.
 
 Build command: `npm run build`; framework: Next.js. No environment variables are required. The GitHub repository is currently private; public portfolio access remains a separate step requiring approval. Keep the lockfile tracked.

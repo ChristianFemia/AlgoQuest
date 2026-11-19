@@ -1,12 +1,10 @@
-# Next checkpoint: stacks and queues
+# Next checkpoint: binary search and local progress
 
-The insertion-sort vertical slice is implemented locally. Review its lesson, controls, input errors, prediction challenge, quiz feedback, and mobile layout before continuing.
+Insertion sort is live. Stacks, Queues, and Circular Queues are available locally for review.
 
-1. Implement pure stack, queue, and circular-queue engines with typed events.
-2. Explain LIFO/FIFO, push/pop/peek, enqueue/dequeue, front/rear conventions, full/empty states, and modulo wraparound.
-3. Reuse the lesson shell and quiz system; add trusted simulator components and register supported IDs.
-4. Add worked examples and 5–8 explained questions per topic.
-5. Test overflow, underflow, capacity one, repeated operations, and circular wraparound. Justify O(1) queue operations without repeated array shifts.
-6. Verify keyboard, mobile, and empty/error states; run lint, type checks, tests, build, and update portfolio evidence.
+1. Add the binary-search lesson: sorted-input requirement, low/high/mid decisions, tested event trace, challenge, six explained quiz questions, complexity and trade-offs.
+2. Add validated, versioned, SSR-safe browser-local progress with reset support.
+3. Integrate a game catalogue for existing challenges and complete Queue Rescue beyond the current lesson prediction exercises if useful.
+4. Review keyboard/mobile behavior and core flows, then run quality gates and capture portfolio evidence.
 
-Later: Queue Rescue, local progress, binary search, approved release, and portfolio PDF. The current Sorting Detective is a three-case lesson challenge; a richer game catalogue can follow once required modules are stable. No commits or pushes are part of this local checkpoint.
+Later visual polish is tracked in visual-roadmap.md. The source PDFs stay private. No commits, pushes, or deployments without authorization.

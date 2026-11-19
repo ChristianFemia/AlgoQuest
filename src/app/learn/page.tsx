@@ -14,9 +14,8 @@ export default function Learn() {
       <div className="notice">
         <strong>A work in progress, with a clear direction.</strong>
         <p>
-          Insertion sort is ready: explore the lesson, try the visualizer, and
-          test your understanding. The other modules and saved progress are
-          still upcoming.
+          Insertion sort, stacks, queues, and circular queues are ready to
+          explore. Binary search and saved progress are upcoming.
         </p>
       </div>
       <ModuleCatalogue headingLevel={2} />

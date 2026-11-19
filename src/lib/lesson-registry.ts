@@ -23,9 +23,17 @@ export function validateLessons(registry: readonly LessonDefinition[]): void {
     )
       throw new Error(`Incomplete published lesson: ${lesson.slug}`);
     if (
-      lesson.visualizer !== "insertion-sort" ||
+      !["insertion-sort", "stack", "queue", "circular-queue"].includes(
+        lesson.visualizer,
+      ) ||
       lesson.challenges.some(
-        (challenge) => challenge.component !== "sorting-detective",
+        (challenge) =>
+          ![
+            "sorting-detective",
+            "stack-prediction",
+            "queue-rescue",
+            "circular-queue-challenge",
+          ].includes(challenge.component),
       )
     )
       throw new Error(`Unimplemented interactive component: ${lesson.slug}`);

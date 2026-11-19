@@ -1443,3 +1443,141 @@ button:hover:not(:disabled) {
     line-height: 1.7;
   }
 }
+
+.stack-cards {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 18px 0;
+  list-style: none;
+}
+.stack-cards li {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffefa;
+}
+.stack-cards li:first-child {
+  background: #dfeacc;
+  border-color: #829b62;
+}
+.stack-cards span {
+  font-size: 12px;
+}
+.stack-cards strong {
+  overflow-wrap: anywhere;
+}
+
+.queue-order {
+  margin: 22px 0;
+}
+.queue-order h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.queue-jobs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+.queue-jobs li {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border: 1px solid #bdcaaa;
+  background: #fffefa;
+  padding: 13px;
+  border-radius: 8px;
+  max-width: 100%;
+  min-width: 105px;
+}
+.queue-jobs li:first-child {
+  background: #dfeacc;
+  border: 2px solid #718a54;
+}
+.queue-jobs small {
+  font-size: 10px;
+}
+.queue-jobs strong,
+.queue-slots strong {
+  overflow-wrap: anywhere;
+}
+.queue-index-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  border-top: 1px solid #ccd5bf;
+  padding-top: 18px;
+  font-size: 13px;
+}
+.queue-slots {
+  display: flex;
+  gap: 10px;
+  min-width: min-content;
+  list-style: none;
+  padding: 0;
+}
+.queue-slots li {
+  width: 125px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid #b5c3a7;
+  background: #fffefa;
+  border-radius: 8px;
+  padding: 12px;
+}
+.queue-slots .slot-head {
+  border: 2px solid #718a54;
+  background: #dfeacc;
+}
+.queue-slots span,
+.queue-slots small {
+  font-size: 11px;
+}
+.queue-feedback {
+  padding: 18px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 80px;
+  overflow-wrap: anywhere;
+}
+.queue-history {
+  border-top: 1px solid #ccd5bf;
+  margin-top: 20px;
+  padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+.queue-history > span {
+  font-size: 12px;
+  margin-right: 9px;
+}
+.queue-simulator select {
+  background: #fffefa;
+  border: 1px solid #bdc8af;
+  border-radius: 6px;
+  padding: 9px;
+  min-height: 44px;
+  margin-left: 8px;
+}
+@media (max-width: 720px) {
+  .queue-jobs li {
+    min-width: 0;
+    width: 100%;
+  }
+  .queue-slots li {
+    width: 110px;
+  }
+}

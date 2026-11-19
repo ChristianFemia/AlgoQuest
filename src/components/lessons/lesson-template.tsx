@@ -1,3 +1,15 @@
+import {
+  QueueVisualizer,
+  CircularQueueVisualizer,
+} from "@/components/visualizers/queue-visualizer";
+import {
+  QueueRescue,
+  CircularQueueChallenge,
+} from "@/components/games/queue-rescue";
+import { QueueAnalysis } from "./queue-analysis";
+import { StackVisualizer } from "@/components/visualizers/stack-visualizer";
+import { StackPrediction } from "@/components/games/stack-prediction";
+import { StackAnalysis } from "./stack-analysis";
 import Link from "next/link";
 import type { LessonDefinition } from "@/types/lesson";
 import { InsertionSortVisualizer } from "@/components/visualizers/insertion-sort-visualizer";
@@ -5,9 +17,24 @@ import { SortingDetective } from "@/components/games/sorting-detective";
 import { InsertionSortAnalysis } from "./insertion-sort-analysis";
 import { LessonQuiz } from "./lesson-quiz";
 // Explicit trusted component registries. Lesson text cannot execute source code.
-const visualizers = { "insertion-sort": InsertionSortVisualizer };
-const analyses = { "insertion-sort": InsertionSortAnalysis };
-const games = { "sorting-detective": SortingDetective };
+const visualizers = {
+  "insertion-sort": InsertionSortVisualizer,
+  stack: StackVisualizer,
+  queue: QueueVisualizer,
+  "circular-queue": CircularQueueVisualizer,
+};
+const analyses = {
+  "insertion-sort": InsertionSortAnalysis,
+  stack: StackAnalysis,
+  queue: QueueAnalysis,
+  "circular-queue": QueueAnalysis,
+};
+const games = {
+  "sorting-detective": SortingDetective,
+  "stack-prediction": StackPrediction,
+  "queue-rescue": QueueRescue,
+  "circular-queue-challenge": CircularQueueChallenge,
+};
 export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
   const Visualizer =
     lesson.visualizer && lesson.visualizer in visualizers
@@ -82,8 +109,12 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
         <div className="eyebrow">02 / Watch, then try</div>
         <h2>Make the next step make sense.</h2>
         <p className="lesson-intro">
-          Start with Next to inspect one action at a time. Try a new input and
-          watch the same rules work on different values.
+          {lesson.visualizer === "stack"
+            ? "Push a few labelled cards, then try Peek and Pop. Watch which card stays on top."
+            : lesson.visualizer === "queue" ||
+                lesson.visualizer === "circular-queue"
+              ? "Enqueue a few labelled jobs, then Peek and Dequeue. Use the state history to revisit each action."
+              : "Start with Next to inspect one action at a time. Try a new input and watch the same rules work on different values."}
         </p>
         {Visualizer && lesson.algorithm && (
           <Visualizer pseudocode={lesson.algorithm.pseudocode} />

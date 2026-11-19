@@ -1,9 +1,9 @@
 # Deployment
 
-- Verified live URL: https://algo-quest-tau.vercel.app
-- Lesson: https://algo-quest-tau.vercel.app/learn/sorting/insertion-sort
-- Planned custom domain: `algoquest.christianfemia.com`
-- Custom-domain status: owner reports Namecheap DNS propagation pending; DNS/HTTPS have not been verified.
+- Primary live URL: https://algoquest.christianfemia.com
+- Vercel fallback: https://algo-quest-tau.vercel.app
+- Lesson: https://algoquest.christianfemia.com/learn/sorting/insertion-sort
+- Custom-domain status: homepage and insertion-sort lesson returned HTTP 200 with successful TLS verification on November 13, 2026.
 - Repository: https://github.com/ChristianFemia/AlgoQuest (private).
 
 ## November 10, 2026 smoke check
@@ -12,4 +12,4 @@ The homepage and insertion-sort route returned HTTP 200. The deployed lesson ren
 
 ## Follow-up
 
-Verify custom-domain DNS, valid HTTPS, and the insertion-sort route after propagation. Then use the custom domain as the primary portfolio link, retaining the Vercel URL as a fallback. Confirm any preferred redirect/canonical-domain behavior separately. The final PDF still needs a public repository link and the live demo link.
+Use the verified custom domain as the primary portfolio link and retain Vercel as a fallback. The final PDF still needs a public repository link and the live demo link.

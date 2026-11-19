@@ -11,12 +11,17 @@ it("registers safe, unique lesson slugs and keeps unfinished lessons off public 
     lessons
       .filter((lesson) => lesson.reviewStatus === "published")
       .map((lesson) => lesson.slug),
-  ).toEqual(["sorting/insertion-sort"]);
+  ).toEqual([
+    "sorting/insertion-sort",
+    "data-structures/stacks",
+    "data-structures/queues",
+    "data-structures/circular-queues",
+  ]);
   expect(findPublishedLesson(lessons, "sorting/insertion-sort")).toBe(
     insertionSortLesson,
   );
   expect(
-    findPublishedLesson(lessons, "data-structures/stacks"),
+    findPublishedLesson(lessons, "searching/binary-search"),
   ).toBeUndefined();
   expect(findPublishedLesson(lessons, "missing/lesson")).toBeUndefined();
 });
