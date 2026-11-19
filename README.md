@@ -40,7 +40,7 @@ npm start
 - Pure insertion-sort generator with frozen event snapshots and unit tests.
 - CI workflow for lint, type checking, tests, and build (runs after an approved push).
 
-Not implemented yet: an expanded standalone game catalogue and persistent progress storage. Queue Rescue currently appears as a lesson prediction exercise. Quiz answers and challenge scores are session-only and reset on reload. The homepage diagram is a labeled static illustration, not an interactive trace.
+Not implemented yet: an expanded standalone game catalogue and persistent progress storage. Queue Rescue currently appears as a lesson prediction exercise. Quiz answers and challenge scores are session-only and reset on reload. The homepage includes an interactive insertion-sort demo with playback, stepping, and alternate puzzles. The playful visual theme includes topic colors, animated algorithm states, quiz celebrations, and a visit-level motion toggle that also respects reduced-motion preferences.
 
 ## Architecture
 

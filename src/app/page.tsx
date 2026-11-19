@@ -1,112 +1,92 @@
 import Link from "next/link";
 import { ModuleCatalogue } from "@/components/lessons/module-catalogue";
+import { HeroLab } from "@/components/playground/hero-lab";
+import { Spark } from "@/components/playground/topic-glyph";
 export default function Home() {
   return (
     <main id="main">
-      <section className="hero">
+      <section className="hero playground-hero">
         <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="tiny-star" aria-hidden="true">
-              ✳
-            </span>{" "}
-            A little curiosity goes a long way
+          <div className="hero-badge">
+            <span aria-hidden="true">✦</span> THE ALGORITHM PLAYGROUND
           </div>
           <h1>
-            Big ideas.
+            Sort the chaos.
             <br />
-            Small steps.
-            <br />
-            <span>Real understanding.</span>
+            <span>Find your flow.</span>
           </h1>
           <p>
-            Algorithms don’t have to feel like a puzzle with missing pieces. See
-            how they work, try things out, and make the ideas your own.
+            Algorithms make a lot more sense when you can mess with them. Try a
+            real step, make a prediction, and see what happens.
           </p>
-          <Link className="button" href="/learn">
-            Explore the learning path <span aria-hidden="true">↗</span>
-          </Link>
+          <div className="hero-buttons">
+            <Link className="button" href="/learn">
+              Find your first lab
+            </Link>
+            <a className="hero-secondary" href="#how-it-works">
+              How it works
+            </a>
+          </div>
           <div className="hero-note">
-            <span aria-hidden="true">✓</span> Beginner-friendly{" "}
-            <span aria-hidden="true">·</span> No account needed
+            <span>6 hands-on labs</span>
+            <span>No account. No pressure.</span>
+          </div>
+          <div className="hero-doodle" aria-hidden="true">
+            <Spark />
+            <span>Curiosity looks good on you.</span>
           </div>
         </div>
-        <div
-          className="hero-art"
-          role="img"
-          aria-label="Illustration of insertion sort: the numbers 2, 4, 7, 3, 9, with 3 selected as the next key to insert into the sorted prefix 2, 4, 7."
-        >
-          <div className="art-top">
-            <span className="live-dot" /> INSIDE THE ALGORITHM{" "}
-            <span>01 / 05</span>
-          </div>
-          <div className="art-heading">A place for every number.</div>
-          <div className="array-stage">
-            {[2, 4, 7, 3, 9].map((n, i) => (
-              <div key={n} className={`array-item item-${i}`}>
-                <span className="bar" style={{ height: `${45 + n * 12}px` }}>
-                  {n}
-                </span>
-                <small>{i}</small>
-              </div>
-            ))}
-          </div>
-          <div className="sorted-label">← sorted prefix →</div>
-          <div className="key-label">↑ next key</div>
-          <div className="art-caption">
-            <span className="code-tag">insertion_sort</span>
-            <span>One step at a time.</span>
-          </div>
-          <div className="floating-note">
-            <span aria-hidden="true">✦</span> Oh, now it clicks.
-          </div>
-        </div>
+        <HeroLab />
       </section>
-      <section className="principles" aria-label="How you will learn">
+      <section
+        id="how-it-works"
+        className="principles"
+        aria-label="How you will learn"
+      >
         <div>
-          <span>01</span>
+          <span aria-hidden="true">◎</span>
           <strong>See the idea.</strong>
-          <p>Clear explanations. Real examples.</p>
+          <p>Make the abstract stuff click.</p>
         </div>
         <div>
-          <span>02</span>
-          <strong>Try it yourself.</strong>
-          <p>Change the input. Follow each step.</p>
+          <span aria-hidden="true">⌘</span>
+          <strong>Get your hands on it.</strong>
+          <p>Change the input. Follow the logic.</p>
         </div>
         <div>
-          <span>03</span>
-          <strong>Make it stick.</strong>
-          <p>Play, predict, and test what you know.</p>
+          <span aria-hidden="true">✦</span>
+          <strong>Test your instincts.</strong>
+          <p>Predict a move. Learn from the result.</p>
         </div>
       </section>
       <section className="catalogue-section">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">Your next “aha!” starts here</div>
-            <h2>Meet the building blocks.</h2>
+            <div className="eyebrow">YOUR NEXT “AHA!” IS IN HERE</div>
+            <h2>
+              Pick a lab.
+              <br />
+              <span>Make something click.</span>
+            </h2>
           </div>
-          <Link className="text-link" href="/learn">
-            View learning path ↗
-          </Link>
+          <p className="catalogue-note">
+            Six ways to train your intuition.
+            <br />
+            Go in order, or follow your curiosity.
+          </p>
         </div>
-        <p className="section-intro">
-          Six learning modules. Plenty of room to experiment.
-          <br />
-          Start with insertion sort, then explore data structures, searching,
-          and merge sort.
-        </p>
         <ModuleCatalogue />
       </section>
       <section className="callout">
-        <span aria-hidden="true">✳</span>
+        <Spark />
         <div>
-          <h2>Understanding beats memorizing.</h2>
+          <h2>Mistakes are part of the experiment.</h2>
           <p>
-            We’re building a space where you can ask “why?”, make mistakes, and
-            try again.
+            No timers. No lost lives. Just one more chance to figure it out.
           </p>
         </div>
-        <Link href="/about" className="text-link">
-          Meet the project ↗
+        <Link href="/learn" className="button">
+          Let’s try something
         </Link>
       </section>
     </main>

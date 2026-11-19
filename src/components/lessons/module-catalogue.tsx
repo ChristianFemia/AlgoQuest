@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { lessons } from "@/content/lessons";
-const symbols = ["↗", "▤", "→", "↻", "⌕", "⋈"];
+import { TopicGlyph } from "@/components/playground/topic-glyph";
 export function ModuleCatalogue({
   headingLevel = 3,
 }: {
@@ -9,36 +9,42 @@ export function ModuleCatalogue({
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <div className="module-grid">
-      {lessons.map((lesson, index) => (
-        <article className={`module-card tone-${index}`} key={lesson.slug}>
+      {lessons.map((lesson) => (
+        <article
+          className={`module-card topic-${lesson.visualizer}`}
+          key={lesson.slug}
+        >
           <div className="card-top">
-            <span className="module-symbol" aria-hidden="true">
-              {symbols[index]}
+            <span className="module-symbol">
+              <TopicGlyph kind={lesson.visualizer} />
             </span>
-            <span
-              className={`status ${lesson.reviewStatus === "published" ? "status-ready" : ""}`}
-            >
-              {lesson.reviewStatus === "published"
-                ? "Ready to explore"
-                : "Upcoming"}
-            </span>
+            <span className="module-time">{lesson.estimatedMinutes} min</span>
           </div>
-          <div className="eyebrow">
-            {lesson.tags[0]} · {lesson.estimatedMinutes} min
-          </div>
+          <div className="eyebrow">{lesson.tags[0]}</div>
           <Heading>
             {lesson.reviewStatus === "published" ? (
               <Link className="lesson-card-link" href={`/learn/${lesson.slug}`}>
-                {lesson.title} <span aria-hidden="true">↗</span>
+                {lesson.title}
               </Link>
             ) : (
               lesson.title
             )}
           </Heading>
           <p>{lesson.summary}</p>
+          <div className="module-features">
+            <span>Learn</span>
+            <span>Experiment</span>
+            <span>Play</span>
+          </div>
           <div className="card-bottom">
-            <span>{String(index + 1).padStart(2, "0")} / Learning path</span>
-            <span aria-hidden="true">↗</span>
+            <span>
+              {lesson.reviewStatus === "published"
+                ? "Ready when you are"
+                : "Coming soon"}
+            </span>
+            <span className="module-cta">
+              {lesson.reviewStatus === "published" ? "Jump in" : "Upcoming"}
+            </span>
           </div>
         </article>
       ))}

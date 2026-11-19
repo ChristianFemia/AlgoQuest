@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MotionToggle } from "@/components/playground/motion-toggle";
 export function SiteHeader() {
   return (
     <header className="site-header">
@@ -8,12 +9,13 @@ export function SiteHeader() {
         </span>
         algoquest<span className="brand-dot">.</span>
       </Link>
-      <nav aria-label="Main navigation">
-        <Link href="/learn">Explore lessons</Link>
-        <Link href="/about">
-          About the project <span aria-hidden="true">↗</span>
-        </Link>
-      </nav>
+      <div className="header-actions">
+        <nav aria-label="Main navigation">
+          <Link href="/learn">Explore the labs</Link>
+          <Link href="/about">About</Link>
+        </nav>
+        <MotionToggle />
+      </div>
     </header>
   );
 }

@@ -11,7 +11,7 @@ export default function About() {
       </h1>
       <p className="page-intro">
         AlgoQuest is a 4DS3 Data Structures and Algorithms portfolio project,
-        designed for beginners, especially students ages 12–17.
+        designed for beginners, especially students ages 13–17.
       </p>
       <h2>The learning problem</h2>
       <p>

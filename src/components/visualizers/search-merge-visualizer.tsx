@@ -1,4 +1,5 @@
 "use client";
+import { useLayoutMotion } from "@/hooks/use-layout-motion";
 import { useState, useMemo, type FormEvent } from "react";
 import {
   binarySearchSteps,
@@ -71,7 +72,11 @@ function SearchPlayer({
         <div className="value-array">
           {step.values.map((value, index) => (
             <div
-              key={index}
+              key={
+                index === step.mid
+                  ? `${index}-${step.type}-${step.probes}`
+                  : index
+              }
               className={`value-cell ${index === step.mid ? "is-active" : ""} ${index < step.low || index > step.high ? "search-discarded" : ""}`}
             >
               <span className="cell-marker">
@@ -93,7 +98,9 @@ function SearchPlayer({
         )}
       </div>
       <div role="status" aria-live="polite" className="trace-description">
-        <p>{step.message}</p>
+        <p className="step-announcement" key={step.message}>
+          {step.message}
+        </p>
       </div>
       <PlayerControls {...controls} />
       <p className="helper-text">
@@ -105,12 +112,17 @@ function SearchPlayer({
   );
 }
 function Run({ label, items }: { label: string; items: readonly MergeItem[] }) {
+  const runMotion = useLayoutMotion<HTMLDivElement>(
+    items.map((item) => item.origin).join(","),
+  );
   return (
-    <div className="merge-run">
+    <div
+      className={`merge-run ${label === "Output buffer" ? "merge-output" : ""}`}
+    >
       <h3>{label}</h3>
-      <div className="merge-tokens">
+      <div ref={runMotion} className="merge-tokens">
         {items.map((item) => (
-          <span key={item.origin}>
+          <span key={item.origin} data-motion-id={item.origin}>
             <strong>{item.value}</strong>
             <small>original {item.origin}</small>
           </span>
@@ -180,7 +192,9 @@ function MergePlayer({
           </>
         )}
       <div role="status" aria-live="polite" className="trace-description">
-        <p>{step.message}</p>
+        <p className="step-announcement" key={step.message}>
+          {step.message}
+        </p>
       </div>
       <div className="search-bounds">
         <span>Head-to-head comparisons: {step.comparisons}</span>

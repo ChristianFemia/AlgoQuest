@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { QuizQuestion } from "@/types/lesson";
+import { Celebration } from "@/components/playground/topic-glyph";
 import { gradeAnswer } from "@/lib/quiz";
 export function LessonQuiz({
   questions,
@@ -21,6 +22,18 @@ export function LessonQuiz({
         {answered.length} of {questions.length} checked · {correct} correct.
         Answers stay on this page only.
       </p>
+      <div
+        className="quiz-progress"
+        role="progressbar"
+        aria-label="Questions checked"
+        aria-valuemin={0}
+        aria-valuemax={questions.length}
+        aria-valuenow={answered.length}
+      >
+        <span
+          style={{ width: `${(answered.length / questions.length) * 100}%` }}
+        />
+      </div>
       <div className="question-grid">
         {questions.map((question, index) => {
           const selected = choices[question.id];
@@ -46,7 +59,10 @@ export function LessonQuiz({
                   {question.prompt}
                 </legend>
                 {question.options.map((option, optionIndex) => (
-                  <label className="quiz-option" key={option}>
+                  <label
+                    className={`quiz-option ${result && optionIndex === question.correctIndex ? "option-correct" : ""} ${result && !result.correct && optionIndex === selected ? "option-selected-miss" : ""}`}
+                    key={option}
+                  >
                     <input
                       type="radio"
                       name={question.id}
@@ -60,7 +76,17 @@ export function LessonQuiz({
                         }))
                       }
                     />
-                    <span>{option}</span>
+                    <span>
+                      {option}
+                      {result && optionIndex === question.correctIndex && (
+                        <small className="option-note">Correct choice</small>
+                      )}
+                      {result &&
+                        !result.correct &&
+                        optionIndex === selected && (
+                          <small className="option-note">Your pick</small>
+                        )}
+                    </span>
                   </label>
                 ))}
               </fieldset>
@@ -74,10 +100,11 @@ export function LessonQuiz({
                     role="status"
                     className={`answer-feedback ${result.correct ? "answer-correct" : "answer-retry"}`}
                   >
+                    {result.correct && <Celebration />}
                     <strong>
                       {result.correct
-                        ? "✓ That’s right."
-                        : "Let’s work through it."}
+                        ? "✓ You nailed it."
+                        : "Not quite. Here’s why."}
                     </strong>
                     <p>
                       {!result.correct && (
@@ -112,6 +139,20 @@ export function LessonQuiz({
           );
         })}
       </div>
+      {correct === questions.length && questions.length > 0 && (
+        <div className="quiz-complete" role="status">
+          <Celebration />
+          <h3>
+            {questions.length === 1
+              ? "That’s the move."
+              : "Look at that. It’s clicking."}
+          </h3>
+          <p>
+            Every answer is correct. Try a different input in the lab, or take
+            on another module.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,8 +1,14 @@
 "use client";
 import { useEffect, useReducer } from "react";
 import { initialPlayer, playerReducer } from "@/lib/player";
-export function useStepPlayer(count: number) {
-  const [player, dispatch] = useReducer(playerReducer, count, initialPlayer);
+export function useStepPlayer(
+  count: number,
+  initialDelay: 550 | 1100 | 2200 = 1100,
+) {
+  const [player, dispatch] = useReducer(playerReducer, count, (size) => ({
+    ...initialPlayer(size),
+    delay: initialDelay,
+  }));
   useEffect(() => {
     if (!player.playing) return;
     const timer = window.setInterval(
@@ -25,7 +31,7 @@ export function PlayerControls({
           onClick={() => dispatch({ type: "previous" })}
           disabled={player.index === 0}
         >
-          ← Previous
+          Previous
         </button>
         <button
           type="button"
@@ -43,7 +49,7 @@ export function PlayerControls({
           onClick={() => dispatch({ type: "next" })}
           disabled={player.index === player.count - 1}
         >
-          Next →
+          Next
         </button>
         <button type="button" onClick={() => dispatch({ type: "reset" })}>
           Reset

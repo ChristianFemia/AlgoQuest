@@ -1,4 +1,5 @@
 "use client";
+import { Celebration } from "@/components/playground/topic-glyph";
 import { useState } from "react";
 import {
   detectivePoints,
@@ -24,6 +25,7 @@ export function SortingDetective() {
   if (finished)
     return (
       <div className="detective-complete">
+        <Celebration />
         <span className="eyebrow">Case closed</span>
         <h3>You followed the evidence.</h3>
         <p>
@@ -133,7 +135,7 @@ export function SortingDetective() {
           >
             {round === detectiveInputs.length - 1
               ? "Finish challenge"
-              : "Next case →"}
+              : "Next case"}
           </button>
         </>
       )}

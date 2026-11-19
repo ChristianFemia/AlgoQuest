@@ -1,4 +1,5 @@
 "use client";
+import { useLayoutMotion } from "@/hooks/use-layout-motion";
 import { useReducer, type FormEvent } from "react";
 import {
   createQueue,
@@ -66,6 +67,9 @@ export function QueueVisualizer({
 }) {
   const [player, dispatch] = useReducer(reduce, undefined, () => initial());
   const { state, message } = player.frames[player.index];
+  const queueMotion = useLayoutMotion<HTMLOListElement>(
+    `${state.head}:${state.tail}:${state.size}:${state.slots.join("|")}`,
+  );
   function enqueue(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -95,9 +99,12 @@ export function QueueVisualizer({
       </div>
       <div className="queue-order">
         <h3>FIFO order · front → back</h3>
-        <ol className="queue-jobs">
+        <ol ref={queueMotion} className="queue-jobs">
           {queueOrder(state).map((job, index) => (
-            <li key={index}>
+            <li
+              key={(state.head + index) % state.slots.length}
+              data-motion-id={(state.head + index) % state.slots.length}
+            >
               <small>
                 {index === 0
                   ? "Front / next served"
@@ -233,14 +240,14 @@ export function QueueVisualizer({
           disabled={player.index === 0}
           onClick={() => dispatch({ type: "previous" })}
         >
-          ← Previous state
+          Previous state
         </button>
         <button
           type="button"
           disabled={player.index === player.frames.length - 1}
           onClick={() => dispatch({ type: "next" })}
         >
-          Next state →
+          Next state
         </button>
       </div>
       <p className="helper-text">

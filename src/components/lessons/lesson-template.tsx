@@ -1,3 +1,4 @@
+import { TopicGlyph } from "@/components/playground/topic-glyph";
 import {
   BinarySearchVisualizer,
   MergeSortVisualizer,
@@ -60,13 +61,16 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
       ? analyses[lesson.visualizer as keyof typeof analyses]
       : null;
   return (
-    <main id="main" className="lesson-page">
+    <main id="main" className={`lesson-page topic-${lesson.visualizer}`}>
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/learn">Learning path</Link>
         <span aria-hidden="true">/</span>
         <span>{lesson.title}</span>
       </nav>
       <header className="lesson-hero">
+        <div className="lesson-mascot" aria-hidden="true">
+          <TopicGlyph kind={lesson.visualizer} />
+        </div>
         <div className="eyebrow">
           {lesson.tags[0]} · {lesson.estimatedMinutes} min · Beginner-friendly
         </div>
@@ -78,11 +82,11 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
           {lesson.title}: {lesson.summary}
         </p>
         <nav className="lesson-jumps" aria-label="On this page">
-          <a href="#understand">01 Learn</a>
-          <a href="#experiment">02 Try</a>
-          <a href="#challenge">03 Play</a>
-          <a href="#quiz">04 Quiz</a>
-          <a href="#analysis">05 Go deeper</a>
+          <a href="#understand">Learn</a>
+          <a href="#experiment">Try it</a>
+          <a href="#challenge">Challenge</a>
+          <a href="#quiz">Quiz</a>
+          <a href="#analysis">Go deeper</a>
         </nav>
       </header>
       <div className="learning-goals">
@@ -168,7 +172,7 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
             experiment with a new input, or return to the learning path.
           </p>
         </div>
-        <Link href="/learn">Back to the path ↗</Link>
+        <Link href="/learn">Back to the path</Link>
       </section>
     </main>
   );

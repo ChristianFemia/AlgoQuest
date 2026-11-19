@@ -30,7 +30,11 @@ export function ArraySnapshot({ step }: { step: InsertionSortStep }) {
             const sorted = index < step.sortedPrefix && !gap;
             return (
               <div
-                key={index}
+                key={
+                  active
+                    ? `${index}-${step.type}-${step.comparisons}-${step.shifts}`
+                    : index
+                }
                 className={`value-cell ${gap ? "is-gap" : ""} ${active ? "is-active" : ""} ${sorted ? "is-sorted" : ""}`}
                 aria-label={`Index ${index}: ${gap ? "gap" : value}${active ? ", active" : ""}${sorted ? ", in sorted prefix" : ""}`}
               >
@@ -98,7 +102,9 @@ function TracePlayer({
         aria-atomic="true"
       >
         <strong>{step.type.replace("-", " ")}</strong>
-        <p>{view.description}</p>
+        <p className="step-announcement" key={view.description}>
+          {view.description}
+        </p>
       </div>
       <div className="trace-metrics">
         <div>
@@ -194,7 +200,7 @@ export function InsertionSortVisualizer({
             autoComplete="off"
             spellCheck={false}
           />
-          <button type="submit">Use these numbers ↗</button>
+          <button type="submit">Use these numbers</button>
         </div>
         <p id="sort-help" className="helper-text">
           Up to 32 safe integers, separated by commas. Negative numbers and

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLayoutMotion } from "@/hooks/use-layout-motion";
 import { useReducer, type FormEvent } from "react";
 import {
   STACK_CAPACITY,
@@ -30,6 +31,7 @@ function reducer(state: State, action: StackAction | { type: "reset" }) {
 
 export function StackVisualizer() {
   const [state, dispatch] = useReducer(reducer, initial);
+  const stackMotion = useLayoutMotion<HTMLOListElement>(state.items.join("|"));
   function push(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -51,9 +53,16 @@ export function StackVisualizer() {
           {state.items.length} / {STACK_CAPACITY} cards
         </span>
       </div>
-      <ol className="stack-cards" aria-label="Cards from top to bottom">
+      <ol
+        ref={stackMotion}
+        className="stack-cards"
+        aria-label="Cards from top to bottom"
+      >
         {[...state.items].reverse().map((item, depth) => (
-          <li key={state.items.length - 1 - depth}>
+          <li
+            key={state.items.length - 1 - depth}
+            data-motion-id={state.items.length - 1 - depth}
+          >
             <span>{depth === 0 ? "Top" : `Depth ${depth}`}</span>
             <strong>{item}</strong>
           </li>
