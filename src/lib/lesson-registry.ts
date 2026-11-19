@@ -23,9 +23,14 @@ export function validateLessons(registry: readonly LessonDefinition[]): void {
     )
       throw new Error(`Incomplete published lesson: ${lesson.slug}`);
     if (
-      !["insertion-sort", "stack", "queue", "circular-queue"].includes(
-        lesson.visualizer,
-      ) ||
+      ![
+        "insertion-sort",
+        "stack",
+        "queue",
+        "circular-queue",
+        "binary-search",
+        "merge-sort",
+      ].includes(lesson.visualizer) ||
       lesson.challenges.some(
         (challenge) =>
           ![
@@ -33,6 +38,8 @@ export function validateLessons(registry: readonly LessonDefinition[]): void {
             "stack-prediction",
             "queue-rescue",
             "circular-queue-challenge",
+            "search-treasure-hunt",
+            "merge-builder",
           ].includes(challenge.component),
       )
     )

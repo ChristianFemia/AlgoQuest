@@ -1,4 +1,13 @@
 import {
+  BinarySearchVisualizer,
+  MergeSortVisualizer,
+} from "@/components/visualizers/search-merge-visualizer";
+import {
+  SearchTreasureHunt,
+  MergeBuilder,
+} from "@/components/games/search-merge-challenges";
+import { SearchMergeAnalysis } from "./search-merge-analysis";
+import {
   QueueVisualizer,
   CircularQueueVisualizer,
 } from "@/components/visualizers/queue-visualizer";
@@ -22,18 +31,24 @@ const visualizers = {
   stack: StackVisualizer,
   queue: QueueVisualizer,
   "circular-queue": CircularQueueVisualizer,
+  "binary-search": BinarySearchVisualizer,
+  "merge-sort": MergeSortVisualizer,
 };
 const analyses = {
   "insertion-sort": InsertionSortAnalysis,
   stack: StackAnalysis,
   queue: QueueAnalysis,
   "circular-queue": QueueAnalysis,
+  "binary-search": SearchMergeAnalysis,
+  "merge-sort": SearchMergeAnalysis,
 };
 const games = {
   "sorting-detective": SortingDetective,
   "stack-prediction": StackPrediction,
   "queue-rescue": QueueRescue,
   "circular-queue-challenge": CircularQueueChallenge,
+  "search-treasure-hunt": SearchTreasureHunt,
+  "merge-builder": MergeBuilder,
 };
 export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
   const Visualizer =

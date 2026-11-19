@@ -32,7 +32,8 @@ export default function About() {
         inputs, Sorting Detective, and a quiz. The stacks lesson adds a
         card-stack simulator and prediction exercise. Queues and circular queues
         add FIFO simulations, wraparound, and prediction challenges. Binary
-        search and saved progress are upcoming.
+        Search and Merge Sort include step-by-step traces and quizzes. Saved
+        progress is upcoming.
       </p>
       <h2>Privacy and access</h2>
       <p>

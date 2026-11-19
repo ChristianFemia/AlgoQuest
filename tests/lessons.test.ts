@@ -1,3 +1,4 @@
+import { binarySearchLesson } from "../src/content/search-merge";
 import { expect, it } from "vitest";
 import { lessons } from "../src/content/lessons";
 import { insertionSortLesson } from "../src/content/insertion-sort";
@@ -16,14 +17,22 @@ it("registers safe, unique lesson slugs and keeps unfinished lessons off public 
     "data-structures/stacks",
     "data-structures/queues",
     "data-structures/circular-queues",
+    "searching/binary-search",
+    "sorting/merge-sort",
   ]);
   expect(findPublishedLesson(lessons, "sorting/insertion-sort")).toBe(
     insertionSortLesson,
   );
   expect(
-    findPublishedLesson(lessons, "searching/binary-search"),
+    findPublishedLesson(lessons, "searching/not-implemented"),
   ).toBeUndefined();
   expect(findPublishedLesson(lessons, "missing/lesson")).toBeUndefined();
+  expect(
+    findPublishedLesson(
+      [{ ...binarySearchLesson, reviewStatus: "draft" }],
+      binarySearchLesson.slug,
+    ),
+  ).toBeUndefined();
 });
 it("rejects duplicate or unsafe slugs and incomplete published lessons", () => {
   expect(() =>

@@ -13,7 +13,7 @@ This separation supports the 4DS3 critical-design requirement: engine correctnes
 
 ## Routes and content
 
-`/`, `/learn`, `/about`, and lessons for insertion sort, stacks, queues, and circular queues exist. `/learn/[...slug]` statically generates published lessons, preserving nested topic URLs. Draft entries are listed as upcoming and have no fake working lesson links. Only published lesson entries receive routes. Here “published” describes availability in the local app; remote deployment is a separate approval step. The typed schema includes objectives, sections, terminology, quizzes, challenges, analysis, and provenance. Registry validation checks completeness, quiz answers, safe unique slugs, and implemented component IDs before generating routes.
+`/`, `/learn`, `/about`, and lessons for insertion sort, stacks, queues, circular queues, binary search, and merge sort exist. `/learn/[...slug]` statically generates published lessons, preserving nested topic URLs. Draft entries are listed as upcoming and have no fake working lesson links. Only published lesson entries receive routes. Here “published” describes availability in the local app; remote deployment is a separate approval step. The typed schema includes objectives, sections, terminology, quizzes, challenges, analysis, and provenance. Registry validation checks completeness, quiz answers, safe unique slugs, and implemented component IDs before generating routes.
 
 ## Styling and accessibility
 
@@ -34,3 +34,9 @@ The view projection hides the logical gap and displays the held key separately, 
 Queues and Circular Queues share one pure size-counted ring engine. Frozen state snapshots contain storage slots, head, next-insertion tail, and size; event results distinguish success, empty, and full. Head/tail advance modulo capacity, with all slots usable. No repeated shift is used. Each successful enqueue/dequeue copies slots for immutable teaching snapshots (O(C)), distinct from constant-time core slot/index operations.
 
 The FIFO lesson shows logical waiting order. The circular lesson additionally shows physical slots and indices. A reducer stores at most 50 frames; navigation restores earlier snapshots, and a new action truncates the future branch. Capacity changes and resets create fresh state. Challenge questions derive their reference outcomes from the same engine. Public lesson data omits source paths; internal review notes retain lecture-page provenance.
+
+## Search and divide-and-conquer traces
+
+Binary Search uses inclusive low/high bounds and returns any matching occurrence. It refuses unsorted inputs instead of silently sorting them. Events share one frozen array copy; probe/narrow/found/not-found states support the existing player. O(log n) query cost is separated from O(n) input validation/copying and O(log n) retained step metadata.
+
+Merge Sort uses zero-based half-open ranges and an explicit output buffer. Full-array snapshots change only when a merge commits, so partial output never falsely duplicates or loses items in the main array. Values carry original indices to demonstrate stable left-first tie handling. Every retained array/run/buffer is frozen. The underlying O(n log n) sort and O(n) auxiliary buffers are distinguished from the teaching trace's O(n² log n) upper bound. Both new activities derive their answers from the engines. Shared player controls are reused rather than duplicated.

@@ -17,7 +17,12 @@ export type LessonDefinition = {
   learningObjectives: readonly string[];
   reviewStatus: ReviewStatus;
   visualizer?:
-    "insertion-sort" | "stack" | "queue" | "circular-queue" | "binary-search";
+    | "insertion-sort"
+    | "stack"
+    | "queue"
+    | "circular-queue"
+    | "binary-search"
+    | "merge-sort";
   sections: readonly {
     heading: string;
     explanation: string;
@@ -31,7 +36,9 @@ export type LessonDefinition = {
       | "sorting-detective"
       | "stack-prediction"
       | "queue-rescue"
-      | "circular-queue-challenge";
+      | "circular-queue-challenge"
+      | "search-treasure-hunt"
+      | "merge-builder";
     hints: readonly string[];
     successCondition: string;
     scoring: string;

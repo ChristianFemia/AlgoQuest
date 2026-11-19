@@ -1581,3 +1581,80 @@ button:hover:not(:disabled) {
     width: 110px;
   }
 }
+
+.search-bounds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  font-family: monospace;
+  font-size: 13px;
+  margin: 18px 0;
+}
+.value-cell.search-discarded {
+  border-style: dashed;
+  background: #eeece4;
+  color: #65695f;
+}
+.merge-run {
+  margin: 18px 0;
+}
+.merge-run h3 {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.merge-tokens {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.merge-tokens > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: #fffefa;
+  border: 1px solid #b8c4ab;
+  border-radius: 7px;
+  padding: 10px;
+  max-width: 100%;
+}
+.merge-tokens strong {
+  overflow-wrap: anywhere;
+  font-family: monospace;
+}
+.merge-tokens small {
+  font-size: 9px;
+  color: #59654e;
+}
+.merge-halves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 0 15px;
+  border: 1px dashed #9bab88;
+  border-radius: 8px;
+}
+.input-row .target-input {
+  max-width: 150px;
+}
+@media (max-width: 720px) {
+  .merge-halves {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .input-row .target-input {
+    max-width: none;
+  }
+}
+
+.target-label {
+  align-self: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .target-label {
+    align-self: flex-start;
+  }
+}

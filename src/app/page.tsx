@@ -89,9 +89,10 @@ export default function Home() {
           </Link>
         </div>
         <p className="section-intro">
-          Five foundational topics. Plenty of room to experiment.
+          Six learning modules. Plenty of room to experiment.
           <br />
-          Start with insertion sort. More lessons are on their way.
+          Start with insertion sort, then explore data structures, searching,
+          and merge sort.
         </p>
         <ModuleCatalogue />
       </section>

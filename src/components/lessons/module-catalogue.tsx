@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { lessons } from "@/content/lessons";
-const symbols = ["↗", "▤", "→", "↻", "⌕"];
+const symbols = ["↗", "▤", "→", "↻", "⌕", "⋈"];
 export function ModuleCatalogue({
   headingLevel = 3,
 }: {

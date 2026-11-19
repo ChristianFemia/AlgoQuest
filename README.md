@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Available routes: `/`, `/learn`, `/about`, `/learn/sorting/insertion-sort`, `/learn/data-structures/stacks`, `/learn/data-structures/queues`, `/learn/data-structures/circular-queues`.
+Open http://localhost:3000. Available routes: `/`, `/learn`, `/about`, `/learn/sorting/insertion-sort`, `/learn/data-structures/stacks`, `/learn/data-structures/queues`, `/learn/data-structures/circular-queues`, `/learn/searching/binary-search`, `/learn/sorting/merge-sort`.
 
 ```sh
 npm run lint
@@ -31,15 +31,16 @@ npm start
 
 - Responsive homepage, catalogue, shared navigation/footer, About page.
 - Clear upcoming labels; draft lessons are not linked as working activities.
-- Validated lesson registry with four available lessons and one upcoming module.
+- Validated lesson registry with six available lessons.
 - Insertion-sort lesson, worked examples, pseudocode, playback controls, custom integer inputs, and operation counts.
 - Three-case Sorting Detective challenge and six-question quiz with hints, explanations, and retries.
 - Stacks lesson with a card simulator, prediction challenge, and six-question quiz.
 - Queue lessons with FIFO and physical-storage views, wraparound, bounded history, capacity controls, challenges, and six-question quizzes.
+- Binary Search and Merge Sort lessons with immutable playback traces, custom inputs, original prediction exercises, six-question quizzes, and explicit complexity assumptions.
 - Pure insertion-sort generator with frozen event snapshots and unit tests.
 - CI workflow for lint, type checking, tests, and build (runs after an approved push).
 
-Not implemented yet: binary search, an expanded standalone game catalogue, and persistent progress storage. Queue Rescue currently appears as a lesson prediction exercise. Quiz answers and challenge scores are session-only and reset on reload. The homepage diagram is a labeled static illustration, not an interactive trace.
+Not implemented yet: an expanded standalone game catalogue and persistent progress storage. Queue Rescue currently appears as a lesson prediction exercise. Quiz answers and challenge scores are session-only and reset on reload. The homepage diagram is a labeled static illustration, not an interactive trace.
 
 ## Architecture
 
@@ -61,7 +62,7 @@ No accounts, database, analytics, external fonts, or paid APIs. Future progress 
 
 ## Next milestone
 
-See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Stacks, Queues, and Circular Queues are ready for local review. Binary search is next.
+See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Stacks, Queues, and Circular Queues were committed and pushed in `a2c9b56`. Binary Search and Merge Sort are ready for local review. Progress persistence and visual polish remain next.
 
 ## Deployment
 
