@@ -22,7 +22,9 @@ export type LessonDefinition = {
     | "queue"
     | "circular-queue"
     | "binary-search"
-    | "merge-sort";
+    | "merge-sort"
+    | "linear-search"
+    | "hash-table";
   sections: readonly {
     heading: string;
     explanation: string;
@@ -38,7 +40,9 @@ export type LessonDefinition = {
       | "queue-rescue"
       | "circular-queue-challenge"
       | "search-treasure-hunt"
-      | "merge-builder";
+      | "merge-builder"
+      | "scan-detective"
+      | "collision-lab";
     hints: readonly string[];
     successCondition: string;
     scoring: string;

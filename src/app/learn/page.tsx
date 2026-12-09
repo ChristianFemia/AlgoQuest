@@ -14,8 +14,8 @@ export default function Learn() {
       <div className="notice">
         <strong>A work in progress, with a clear direction.</strong>
         <p>
-          Six modules are ready to explore, including Binary Search and Merge
-          Sort. Saved progress is still upcoming.
+          Eight modules are ready to explore, including Linear Search and Hash
+          Tables. Saved progress is still upcoming.
         </p>
       </div>
       <ModuleCatalogue headingLevel={2} />

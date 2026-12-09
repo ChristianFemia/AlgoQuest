@@ -28,7 +28,7 @@ export default function Home() {
             </a>
           </div>
           <div className="hero-note">
-            <span>6 hands-on labs</span>
+            <span>8 hands-on labs</span>
             <span>No account. No pressure.</span>
           </div>
           <div className="hero-doodle" aria-hidden="true">
@@ -70,7 +70,7 @@ export default function Home() {
             </h2>
           </div>
           <p className="catalogue-note">
-            Six ways to train your intuition.
+            Eight ways to train your intuition.
             <br />
             Go in order, or follow your curiosity.
           </p>

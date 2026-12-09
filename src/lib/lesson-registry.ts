@@ -30,6 +30,8 @@ export function validateLessons(registry: readonly LessonDefinition[]): void {
         "circular-queue",
         "binary-search",
         "merge-sort",
+        "linear-search",
+        "hash-table",
       ].includes(lesson.visualizer) ||
       lesson.challenges.some(
         (challenge) =>
@@ -40,6 +42,8 @@ export function validateLessons(registry: readonly LessonDefinition[]): void {
             "circular-queue-challenge",
             "search-treasure-hunt",
             "merge-builder",
+            "scan-detective",
+            "collision-lab",
           ].includes(challenge.component),
       )
     )

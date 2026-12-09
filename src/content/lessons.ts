@@ -1,3 +1,4 @@
+import { linearSearchLesson, hashTableLesson } from "./linear-hash";
 import { binarySearchLesson, mergeSortLesson } from "./search-merge";
 import { queuesLesson, circularQueuesLesson } from "./queues";
 import { stacksLesson } from "./stacks";
@@ -11,5 +12,7 @@ export const lessons: readonly LessonDefinition[] = [
   circularQueuesLesson,
   binarySearchLesson,
   mergeSortLesson,
+  linearSearchLesson,
+  hashTableLesson,
 ];
 validateLessons(lessons);

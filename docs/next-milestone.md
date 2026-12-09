@@ -1,11 +1,11 @@
-# Next checkpoint: saved progress and visual polish
+# Next checkpoint: saved progress and final portfolio
 
-Six lessons are implemented: insertion sort, stacks, queues, circular queues, binary search, and merge sort. The first four are pushed in a2c9b56; the last two remain local for review.
+Eight lessons are implemented: insertion sort, stacks, queues, circular queues, binary search, merge sort, linear search, and hash tables. The visual refresh is pushed. The last two lessons are ready for local review as of December 9, 2026.
 
-1. Add validated, versioned, SSR-safe localStorage progress for completed quizzes/challenges, plus reset and browser-specific storage explanations.
-2. Add a progress overview and a game catalogue using the existing tested engines.
-3. Develop a representative visual refresh per visual-roadmap.md: purposeful algorithm motion, expressive topic styling, and stronger feedback with reduced-motion alternatives.
-4. Run core-flow/accessibility/mobile checks and update portfolio diagrams/screenshots.
-5. Reserve time for the required portfolio and oral-exam preparation; optional new topics must not displace that work.
+1. Add validated, versioned, SSR-safe localStorage progress for completed quizzes/challenges, with reset and browser-specific storage explanations.
+2. Provide a progress overview; a standalone game catalogue remains optional because lessons already contain playable prediction challenges.
+3. Finish core-flow, accessibility, mobile, and deployment checks; refresh final screenshots and diagrams.
+4. Complete the required portfolio PDF with problem, design rationale, complexity, trade-offs, test evidence, reflection, and accessible demo/repository links. Confirm repository visibility before submission.
+5. Reserve time for oral-exam preparation. Additional algorithm topics are optional and should not displace submission work.
 
-No source originals are published. No commits, pushes, or deployments without authorization.
+No source originals are published. Commit, push, and deployment require owner authorization.

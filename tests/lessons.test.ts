@@ -19,6 +19,8 @@ it("registers safe, unique lesson slugs and keeps unfinished lessons off public 
     "data-structures/circular-queues",
     "searching/binary-search",
     "sorting/merge-sort",
+    "searching/linear-search",
+    "data-structures/hash-tables",
   ]);
   expect(findPublishedLesson(lessons, "sorting/insertion-sort")).toBe(
     insertionSortLesson,

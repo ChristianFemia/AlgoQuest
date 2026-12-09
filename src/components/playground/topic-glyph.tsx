@@ -14,7 +14,20 @@ export function TopicGlyph({
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {kind === "stack" ? (
+      {kind === "hash-table" ? (
+        <>
+          <rect x="5" y="7" width="14" height="34" rx="4" />
+          <path d="M5 18h14M5 29h14M19 12h14M19 24h22M19 36h14" />
+          <circle cx="37" cy="12" r="3" />
+          <circle cx="37" cy="36" r="3" />
+        </>
+      ) : kind === "linear-search" ? (
+        <>
+          <path d="M7 12h8M7 24h8M7 36h8M22 12h9M22 24h9" />
+          <circle cx="33" cy="34" r="7" />
+          <path d="m38 39 6 6" />
+        </>
+      ) : kind === "stack" ? (
         <>
           <path d="m8 16 16-8 16 8-16 8-16-8Z" />
           <path d="m8 24 16 8 16-8M8 32l16 8 16-8" />

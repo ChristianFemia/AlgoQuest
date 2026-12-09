@@ -1826,3 +1826,108 @@ html[data-motion="off"] *::after {
   background: #c9f97d;
   transition: width 0.25s;
 }
+
+/* Scanning and collision labs share the same accessible trace controls. */
+.topic-linear-search {
+  --topic-soft: #eef9ff;
+  --topic: #c6ebff;
+  --topic-ink: #174d69;
+}
+.topic-hash-table {
+  --topic-soft: #fff7e8;
+  --topic: #ffdb96;
+  --topic-ink: #62401c;
+}
+.lab-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+.lab-inputs label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+  flex: 1 1 155px;
+  min-width: 0;
+}
+.lab-inputs input,
+.lab-inputs select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.lab-inputs button {
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 12px;
+}
+.hash-buckets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+  margin: 24px 0;
+}
+.hash-bucket {
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  min-width: 0;
+  background: #faf8ff;
+}
+.hash-bucket.is-active {
+  border-color: #7040cf;
+  box-shadow: 0 4px 0 #d9cafa;
+  background: #eee5ff;
+}
+.hash-bucket .cell-marker {
+  display: block;
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.hash-chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  min-height: 44px;
+  align-items: center;
+}
+.hash-chain strong {
+  padding: 8px 10px;
+  background: white;
+  border: 1px solid #bdb1d4;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-family: var(--font-mono);
+}
+.hash-chain .hash-key-current {
+  background: #d6f78e;
+  border-color: #748c40;
+}
+.hash-lookup-jump {
+  padding: 10px 16px;
+  margin: 12px 0;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+@media (max-width: 600px) {
+  .lab-inputs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hash-buckets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

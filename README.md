@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Available routes: `/`, `/learn`, `/about`, `/learn/sorting/insertion-sort`, `/learn/data-structures/stacks`, `/learn/data-structures/queues`, `/learn/data-structures/circular-queues`, `/learn/searching/binary-search`, `/learn/sorting/merge-sort`.
+Open http://localhost:3000. Available routes: `/`, `/learn`, `/about`, `/learn/sorting/insertion-sort`, `/learn/data-structures/stacks`, `/learn/data-structures/queues`, `/learn/data-structures/circular-queues`, `/learn/searching/binary-search`, `/learn/sorting/merge-sort`, `/learn/searching/linear-search`, `/learn/data-structures/hash-tables`.
 
 ```sh
 npm run lint
@@ -31,12 +31,14 @@ npm start
 
 - Responsive homepage, catalogue, shared navigation/footer, About page.
 - Clear upcoming labels; draft lessons are not linked as working activities.
-- Validated lesson registry with six available lessons.
+- Validated lesson registry with eight available lessons.
 - Insertion-sort lesson, worked examples, pseudocode, playback controls, custom integer inputs, and operation counts.
 - Three-case Sorting Detective challenge and six-question quiz with hints, explanations, and retries.
 - Stacks lesson with a card simulator, prediction challenge, and six-question quiz.
 - Queue lessons with FIFO and physical-storage views, wraparound, bounded history, capacity controls, challenges, and six-question quizzes.
 - Binary Search and Merge Sort lessons with immutable playback traces, custom inputs, original prediction exercises, six-question quizzes, and explicit complexity assumptions.
+- Linear Search with first-match traces on unsorted input, comparison counts, two prediction challenges, and six quiz questions.
+- Hash Tables with linear probing/chaining, capacity experiments, load factor, build/lookup traces, two prediction challenges, and six quiz questions. No deletion or resizing.
 - Pure insertion-sort generator with frozen event snapshots and unit tests.
 - CI workflow for lint, type checking, tests, and build (runs after an approved push).
 
@@ -62,7 +64,7 @@ No accounts, database, analytics, external fonts, or paid APIs. Future progress 
 
 ## Next milestone
 
-See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Stacks, Queues, and Circular Queues were committed and pushed in `a2c9b56`. Binary Search and Merge Sort are ready for local review. Progress persistence and visual polish remain next.
+See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Stacks, Queues, and Circular Queues were committed and pushed in `a2c9b56`. Binary Search, Merge Sort, and the visual refresh were subsequently pushed. Linear Search and Hash Tables are ready for local review.
 
 ## Deployment
 

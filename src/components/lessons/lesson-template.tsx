@@ -1,3 +1,12 @@
+import {
+  LinearSearchVisualizer,
+  HashTableVisualizer,
+} from "@/components/visualizers/linear-hash-visualizer";
+import {
+  ScanDetective,
+  CollisionLab,
+} from "@/components/games/linear-hash-challenges";
+import { LinearHashAnalysis } from "./linear-hash-analysis";
 import { TopicGlyph } from "@/components/playground/topic-glyph";
 import {
   BinarySearchVisualizer,
@@ -34,6 +43,8 @@ const visualizers = {
   "circular-queue": CircularQueueVisualizer,
   "binary-search": BinarySearchVisualizer,
   "merge-sort": MergeSortVisualizer,
+  "linear-search": LinearSearchVisualizer,
+  "hash-table": HashTableVisualizer,
 };
 const analyses = {
   "insertion-sort": InsertionSortAnalysis,
@@ -42,6 +53,8 @@ const analyses = {
   "circular-queue": QueueAnalysis,
   "binary-search": SearchMergeAnalysis,
   "merge-sort": SearchMergeAnalysis,
+  "linear-search": LinearHashAnalysis,
+  "hash-table": LinearHashAnalysis,
 };
 const games = {
   "sorting-detective": SortingDetective,
@@ -50,6 +63,8 @@ const games = {
   "circular-queue-challenge": CircularQueueChallenge,
   "search-treasure-hunt": SearchTreasureHunt,
   "merge-builder": MergeBuilder,
+  "scan-detective": ScanDetective,
+  "collision-lab": CollisionLab,
 };
 export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
   const Visualizer =
