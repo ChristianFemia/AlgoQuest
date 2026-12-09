@@ -1,4 +1,5 @@
 "use client";
+import { useActivity } from "@/components/progress/progress-provider";
 import { Celebration } from "@/components/playground/topic-glyph";
 import { useState } from "react";
 import {
@@ -8,6 +9,7 @@ import {
 } from "@/lib/algorithms/sorting-detective";
 import { ArraySnapshot } from "@/components/visualizers/insertion-sort-visualizer";
 export function SortingDetective() {
+  const { record, saved, status } = useActivity();
   const [round, setRound] = useState(0),
     [choice, setChoice] = useState<number | null>(null),
     [attempts, setAttempts] = useState(0),
@@ -55,7 +57,11 @@ export function SortingDetective() {
       </div>
       <p className="helper-text">
         2 points on your first correct try without a hint; 1 after a hint or
-        retry. Take your time. Scores are not saved yet.
+        retry. Take your time.{" "}
+        {status === "memory"
+          ? "Saving is unavailable for this browser."
+          : "Your best finished score saves on this browser."}{" "}
+        {saved ? `Best: ${saved.best}/6.` : ""}
       </p>
       <ArraySnapshot step={puzzle.before} />
       <form
@@ -126,8 +132,10 @@ export function SortingDetective() {
           <button
             type="button"
             onClick={() => {
-              if (round === detectiveInputs.length - 1) setFinished(true);
-              else {
+              if (round === detectiveInputs.length - 1) {
+                setFinished(true);
+                record({ best: score, total: 6, complete: true });
+              } else {
                 setRound((value) => value + 1);
                 resetRound();
               }

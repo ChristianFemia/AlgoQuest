@@ -1,4 +1,5 @@
 "use client";
+import { useLayoutMotion } from "@/hooks/use-layout-motion";
 import { useMemo, useState, type FormEvent } from "react";
 import { linearSearchSteps } from "@/lib/algorithms/linear-search";
 import { hashTableSteps, type HashMode } from "@/lib/algorithms/hash-table";
@@ -45,6 +46,13 @@ function LinearPlayer({
       <div className="search-bounds">
         <span>Target: {target}</span>
         <span>Value comparisons: {step.comparisons}</span>
+      </div>
+      <div className="linear-scan-pointer" aria-hidden="true">
+        <span
+          style={{
+            width: `${values.length ? ((step.index === null ? (step.type === "not-found" ? values.length : 0) : step.index + 1) / values.length) * 100 : 0}%`,
+          }}
+        />
       </div>
       <div
         className="array-scroll"
@@ -112,6 +120,9 @@ function HashPlayer({
   );
   const controls = useStepPlayer(steps.length);
   const step = steps[controls.player.index];
+  const hashMotion = useLayoutMotion<HTMLOListElement>(
+    `${controls.player.index}`,
+  );
   const lookupStart = steps.findIndex((s) => s.operation === "lookup");
   const baseline = steps[lookupStart];
   return (
@@ -135,7 +146,11 @@ function HashPlayer({
         <span>Bucket visits: {step.visits}</span>
         <span>Key comparisons: {step.comparisons}</span>
       </div>
-      <ol className="hash-buckets" aria-label="Hash table buckets">
+      <ol
+        ref={hashMotion}
+        className="hash-buckets"
+        aria-label="Hash table buckets"
+      >
         {step.table.map((bucket, i) => (
           <li
             key={i}
@@ -151,6 +166,7 @@ function HashPlayer({
                 <strong
                   className={key === step.key ? "hash-key-current" : ""}
                   key={key}
+                  data-motion-id={key}
                 >
                   {key}
                 </strong>

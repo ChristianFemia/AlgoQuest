@@ -1,4 +1,8 @@
 import {
+  ActivityScope,
+  LessonVisit,
+} from "@/components/progress/progress-provider";
+import {
   LinearSearchVisualizer,
   HashTableVisualizer,
 } from "@/components/visualizers/linear-hash-visualizer";
@@ -77,6 +81,7 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
       : null;
   return (
     <main id="main" className={`lesson-page topic-${lesson.visualizer}`}>
+      <LessonVisit slug={lesson.slug} />
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/learn">Learning path</Link>
         <span aria-hidden="true">/</span>
@@ -165,7 +170,15 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
             challenge.component in games
               ? games[challenge.component as keyof typeof games]
               : null;
-          return Game ? <Game key={challenge.id} /> : null;
+          return Game ? (
+            <ActivityScope
+              slug={lesson.slug}
+              id={challenge.id}
+              key={challenge.id}
+            >
+              <Game />
+            </ActivityScope>
+          ) : null;
         })}
       </section>
       <section id="quiz" className="lesson-section">
@@ -175,7 +188,9 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
           {lesson.quizzes.length} questions. Clear explanations. As many tries
           as you need.
         </p>
-        <LessonQuiz questions={lesson.quizzes} />
+        <ActivityScope slug={lesson.slug} id="quiz">
+          <LessonQuiz questions={lesson.quizzes} />
+        </ActivityScope>
       </section>
       {Analysis && <Analysis lesson={lesson} />}
       <section className="lesson-wrap">

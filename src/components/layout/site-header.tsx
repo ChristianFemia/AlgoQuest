@@ -12,6 +12,7 @@ export function SiteHeader() {
       <div className="header-actions">
         <nav aria-label="Main navigation">
           <Link href="/learn">Explore the labs</Link>
+          <Link href="/progress">My progress</Link>
           <Link href="/about">About</Link>
         </nav>
         <MotionToggle />

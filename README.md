@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Available routes: `/`, `/learn`, `/about`, `/learn/sorting/insertion-sort`, `/learn/data-structures/stacks`, `/learn/data-structures/queues`, `/learn/data-structures/circular-queues`, `/learn/searching/binary-search`, `/learn/sorting/merge-sort`, `/learn/searching/linear-search`, `/learn/data-structures/hash-tables`.
+Open http://localhost:3000. Available routes: `/`, `/learn`, `/about`, `/learn/sorting/insertion-sort`, `/learn/data-structures/stacks`, `/learn/data-structures/queues`, `/learn/data-structures/circular-queues`, `/learn/searching/binary-search`, `/learn/sorting/merge-sort`, `/learn/searching/linear-search`, `/learn/data-structures/hash-tables`, `/progress`.
 
 ```sh
 npm run lint
@@ -42,7 +42,7 @@ npm start
 - Pure insertion-sort generator with frozen event snapshots and unit tests.
 - CI workflow for lint, type checking, tests, and build (runs after an approved push).
 
-Not implemented yet: an expanded standalone game catalogue and persistent progress storage. Queue Rescue currently appears as a lesson prediction exercise. Quiz answers and challenge scores are session-only and reset on reload. The homepage includes an interactive insertion-sort demo with playback, stepping, and alternate puzzles. The playful visual theme includes topic colors, animated algorithm states, quiz celebrations, and a visit-level motion toggle that also respects reduced-motion preferences.
+Browser-saved progress tracks visited labs, best quiz/challenge scores, and completed activities across reloads. `/progress` provides a dashboard, continue links, and a confirmed reset. Individual answers reset for practice. Storage is validated, versioned, and browser-specific; blocked storage falls back to visit-only state. An expanded standalone game catalogue remains optional; prediction games are embedded in lessons. The homepage includes an interactive insertion-sort demo with playback, stepping, and alternate puzzles. The playful visual theme includes topic colors, animated algorithm states, quiz celebrations, and a visit-level motion toggle that also respects reduced-motion preferences.
 
 ## Architecture
 
@@ -60,11 +60,11 @@ The first engine accepts up to 32 safe integers and emits start/select/compare/s
 
 Insertion sort takes O(n) best-case and O(n²) average/worst-case time. Its underlying in-place procedure uses O(1) auxiliary space. This educational generator copies input and stores complete array snapshots: O(n²) best-case and O(n³) worst-case time and retained space, because each event copies O(n) values. Input is capped at 32, bounding traces to 1,056 events. These costs must be distinguished in the portfolio.
 
-No accounts, database, analytics, external fonts, or paid APIs. Future progress is browser-local. No original lecture material is published; `lesson-sources/` is ignored. Source filenames/page references belong in internal authoring notes; public lesson exports should omit private provenance details.
+No accounts, database, analytics, external fonts, or paid APIs. Progress is stored locally using `algoquest.progress.v1`; it does not sync across devices or origins. No personal information or answers are stored. No original lecture material is published; `lesson-sources/` is ignored. Source filenames/page references belong in internal authoring notes; public lesson exports should omit private provenance details.
 
 ## Next milestone
 
-See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Stacks, Queues, and Circular Queues were committed and pushed in `a2c9b56`. Binary Search, Merge Sort, and the visual refresh were subsequently pushed. Linear Search and Hash Tables are ready for local review.
+See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Stacks, Queues, and Circular Queues were committed and pushed in `a2c9b56`. Binary Search, Merge Sort, and the visual refresh were subsequently pushed. Linear Search and Hash Tables were pushed in `251a1b3`. Saved progress and additional motion are ready for local review.
 
 ## Deployment
 

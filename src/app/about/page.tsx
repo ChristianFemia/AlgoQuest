@@ -32,14 +32,16 @@ export default function About() {
         inputs, Sorting Detective, and a quiz. The stacks lesson adds a
         card-stack simulator and prediction exercise. Queues and circular queues
         add FIFO simulations, wraparound, and prediction challenges. Binary
-        Search and Merge Sort include step-by-step traces and quizzes. Saved
-        progress is upcoming.
+        Search, Merge Sort, Linear Search, and Hash Tables include step-by-step
+        traces and quizzes. Best scores and activity completion save on this
+        browser.
       </p>
       <h2>Privacy and access</h2>
       <p>
-        The initial site has no accounts, analytics, or personal-data
-        collection. Future progress will be stored in your own browser and may
-        be cleared with browser data.
+        The site has no accounts, analytics, or personal-data collection.
+        Progress stays in this browser’s local storage and can be cleared on My
+        progress or with browser data. It does not sync across devices. If
+        storage is blocked, learning still works for the current visit.
       </p>
       <h2>The portfolio</h2>
       <p>

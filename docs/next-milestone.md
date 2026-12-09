@@ -1,11 +1,10 @@
-# Next checkpoint: saved progress and final portfolio
+# Next checkpoint: final verification and portfolio
 
-Eight lessons are implemented: insertion sort, stacks, queues, circular queues, binary search, merge sort, linear search, and hash tables. The visual refresh is pushed. The last two lessons are ready for local review as of December 9, 2026.
+Eight lessons, playful visual styling, and browser-saved progress are implemented. Linear Search and Hash Tables are pushed in `251a1b3`. Saved progress and additional motion are local for review as of December 9, 2026.
 
-1. Add validated, versioned, SSR-safe localStorage progress for completed quizzes/challenges, with reset and browser-specific storage explanations.
-2. Provide a progress overview; a standalone game catalogue remains optional because lessons already contain playable prediction challenges.
-3. Finish core-flow, accessibility, mobile, and deployment checks; refresh final screenshots and diagrams.
-4. Complete the required portfolio PDF with problem, design rationale, complexity, trade-offs, test evidence, reflection, and accessible demo/repository links. Confirm repository visibility before submission.
-5. Reserve time for oral-exam preparation. Additional algorithm topics are optional and should not displace submission work.
+1. Review and authorize committing/pushing the latest feature work.
+2. Verify production deployment, mobile layouts, keyboard access, reduced motion, navigation, and all lesson activities.
+3. Complete the required portfolio PDF: problem, design rationale, diagrams, algorithm complexity, trade-offs, tests, screenshots, limitations, reflection, and accessible demo/repository links.
+4. Confirm repository visibility for the assessor and prepare for the oral exam.
 
-No source originals are published. Commit, push, and deployment require owner authorization.
+Additional topics and a standalone game catalogue remain optional; prioritize the submission PDF. No source originals are published.

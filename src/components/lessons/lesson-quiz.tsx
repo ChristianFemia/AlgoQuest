@@ -1,4 +1,5 @@
 "use client";
+import { useActivity } from "@/components/progress/progress-provider";
 import { useState } from "react";
 import type { QuizQuestion } from "@/types/lesson";
 import { Celebration } from "@/components/playground/topic-glyph";
@@ -8,6 +9,7 @@ export function LessonQuiz({
 }: {
   questions: readonly QuizQuestion[];
 }) {
+  const { record, saved, status } = useActivity();
   const [choices, setChoices] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState<Record<string, number>>({});
   const answered = questions.filter(
@@ -20,7 +22,17 @@ export function LessonQuiz({
     <div className="lesson-quiz">
       <p className="quiz-summary" role="status">
         {answered.length} of {questions.length} checked · {correct} correct.
-        Answers stay on this page only.
+        {status === "loading"
+          ? " Checking saved progress…"
+          : status === "memory"
+            ? " Saving is unavailable; progress lasts for this visit."
+            : " Best scores save on this browser. Answers reset for practice."}
+        {saved && (
+          <span className="saved-score">
+            Best: {saved.best}/{saved.total}
+            {saved.complete ? " · completed" : ""}
+          </span>
+        )}
       </p>
       <div
         className="quiz-progress"
@@ -46,11 +58,20 @@ export function LessonQuiz({
               className="quiz-card"
               onSubmit={(event) => {
                 event.preventDefault();
-                if (selected !== undefined)
-                  setSubmitted((previous) => ({
-                    ...previous,
-                    [question.id]: selected,
-                  }));
+                if (selected !== undefined) {
+                  const next = { ...submitted, [question.id]: selected };
+                  setSubmitted(next);
+                  const score = questions.filter(
+                    (q) =>
+                      next[q.id] !== undefined &&
+                      gradeAnswer(q, next[q.id]).correct,
+                  ).length;
+                  record({
+                    best: score,
+                    total: questions.length,
+                    complete: score === questions.length,
+                  });
+                }
               }}
             >
               <fieldset>

@@ -1,3 +1,5 @@
+import { ProgressOverview } from "@/components/progress/progress-view";
+import { progressLessons } from "@/content/progress-specs";
 import type { Metadata } from "next";
 import { ModuleCatalogue } from "@/components/lessons/module-catalogue";
 export const metadata: Metadata = { title: "Learning path" };
@@ -15,9 +17,10 @@ export default function Learn() {
         <strong>A work in progress, with a clear direction.</strong>
         <p>
           Eight modules are ready to explore, including Linear Search and Hash
-          Tables. Saved progress is still upcoming.
+          Tables. Quiz and challenge progress saves on this browser.
         </p>
       </div>
+      <ProgressOverview compact lessons={progressLessons} />
       <ModuleCatalogue headingLevel={2} />
       <section className="next-step">
         <h2>New to algorithms?</h2>

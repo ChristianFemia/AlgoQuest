@@ -1,3 +1,5 @@
+import { ProgressBadge } from "@/components/progress/progress-view";
+import { progressLessons } from "@/content/progress-specs";
 import Link from "next/link";
 import { lessons } from "@/content/lessons";
 import { TopicGlyph } from "@/components/playground/topic-glyph";
@@ -38,9 +40,13 @@ export function ModuleCatalogue({
           </div>
           <div className="card-bottom">
             <span>
-              {lesson.reviewStatus === "published"
-                ? "Ready when you are"
-                : "Coming soon"}
+              {lesson.reviewStatus === "published" ? (
+                <ProgressBadge
+                  spec={progressLessons.find((s) => s.slug === lesson.slug)!}
+                />
+              ) : (
+                "Coming soon"
+              )}
             </span>
             <span className="module-cta">
               {lesson.reviewStatus === "published" ? "Jump in" : "Upcoming"}

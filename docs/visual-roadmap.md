@@ -8,3 +8,7 @@ Implemented November 18, 2026 for the requested 13–17 audience: a playful algo
 - Existing lesson content, algorithms, keyboard controls, and session-only scores remain in place. No invented XP, streaks, or persistent achievements.
 
 Future work may include more bespoke topic illustrations and richer circular-queue pointer transitions. Persistent progress remains a separate feature.
+
+## December 9 follow-up
+
+Saved progress now provides real completion feedback. Viewport entrances, floating lesson glyphs, hover wiggles, active-step emphasis, the linear-scan meter, and hash-key layout motion add energy while keeping controls stationary. The header motion control and OS reduced-motion preference cover these additions. See `checkpoint-7.md`.

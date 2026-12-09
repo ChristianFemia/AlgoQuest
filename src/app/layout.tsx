@@ -1,3 +1,6 @@
+import { ProgressProvider } from "@/components/progress/progress-provider";
+import { progressLessons } from "@/content/progress-specs";
+import { PlaygroundMotion } from "@/components/playground/playground-motion";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -20,11 +23,14 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <div className="site-shell">
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </div>
+        <ProgressProvider specs={progressLessons}>
+          <PlaygroundMotion />
+          <div className="site-shell">
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </div>
+        </ProgressProvider>
       </body>
     </html>
   );
