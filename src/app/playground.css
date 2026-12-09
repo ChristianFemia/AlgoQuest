@@ -3728,3 +3728,82 @@ body:has(.stack-flow) .site-footer {
 .stack-flow {
   min-height: 0;
 }
+.flow-dispatch {
+  width: 100%;
+  border: 2px solid #86a8bd;
+  border-radius: 22px;
+  padding: 22px;
+  background: linear-gradient(145deg, #29465a, #39324f);
+  color: #fff;
+}
+.flow-dispatch .eyebrow {
+  color: #cce8fa;
+  font-size: 12px;
+}
+.flow-dispatch-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.flow-dispatch-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.dispatch-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #e6e0f5;
+  color: #28233c;
+  border: 2px solid #c6b5df;
+  border-radius: 12px;
+  padding: 14px 6px;
+}
+.dispatch-slot strong {
+  font-size: 20px;
+}
+.dispatch-slot small {
+  font-size: 11px;
+  text-align: center;
+}
+.dispatch-slot.dispatch-active {
+  background: #d4fa93;
+  border-color: #e5ffc1;
+}
+.stack-flow .flow-dispatch > p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 12px 0 0;
+  color: #dfeaf7;
+}
+@media (max-width: 780px) {
+  .flow-dispatch {
+    order: -1;
+    padding: 12px;
+  }
+  .flow-dispatch-slots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .dispatch-slot {
+    padding: 8px 3px;
+    gap: 5px;
+  }
+  .dispatch-slot strong {
+    font-size: 13px;
+  }
+  .dispatch-slot small {
+    font-size: 9px;
+  }
+  .flow-dispatch-stats {
+    font-size: 10px;
+    margin: 8px 0;
+  }
+  .stack-flow .flow-dispatch > p {
+    display: none;
+  }
+}

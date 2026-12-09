@@ -1,30 +1,39 @@
 export const STACK_FLOW_LAST = 17;
 export type FlowCheckpoint = {
-  kind: "stack-flow-v1";
+  kind: "stack-flow-v1" | "queue-flow-v1";
   step: number;
   unlocked: number;
   correct: readonly boolean[];
 };
-export const freshCheckpoint = (): FlowCheckpoint => ({
-  kind: "stack-flow-v1",
+export function flowLast(kind: FlowCheckpoint["kind"]) {
+  return kind === "queue-flow-v1" ? 18 : STACK_FLOW_LAST;
+}
+export const freshCheckpoint = (
+  kind: FlowCheckpoint["kind"] = "stack-flow-v1",
+): FlowCheckpoint => ({
+  kind,
   step: 0,
   unlocked: 0,
-  correct: Array(7).fill(false),
+  correct: Array(kind === "queue-flow-v1" ? 8 : 7).fill(false),
 });
-export function parseCheckpoint(value: unknown): FlowCheckpoint | undefined {
+export function parseCheckpoint(
+  value: unknown,
+  expectedKind?: FlowCheckpoint["kind"],
+): FlowCheckpoint | undefined {
   if (!value || typeof value !== "object" || Array.isArray(value)) return;
   const v = value as Record<string, unknown>;
   if (
-    v.kind !== "stack-flow-v1" ||
+    (v.kind !== "stack-flow-v1" && v.kind !== "queue-flow-v1") ||
+    (expectedKind !== undefined && v.kind !== expectedKind) ||
     typeof v.step !== "number" ||
     typeof v.unlocked !== "number" ||
     !Number.isInteger(v.step) ||
     !Number.isInteger(v.unlocked) ||
     v.step < 0 ||
     v.step > v.unlocked ||
-    v.unlocked > STACK_FLOW_LAST ||
+    v.unlocked > (v.kind === "queue-flow-v1" ? 18 : STACK_FLOW_LAST) ||
     !Array.isArray(v.correct) ||
-    v.correct.length !== 7 ||
+    v.correct.length !== (v.kind === "queue-flow-v1" ? 8 : 7) ||
     v.correct.some((x) => typeof x !== "boolean")
   )
     return;
@@ -37,7 +46,7 @@ export function parseCheckpoint(value: unknown): FlowCheckpoint | undefined {
   )
     return;
   return {
-    kind: "stack-flow-v1",
+    kind: v.kind as FlowCheckpoint["kind"],
     step: v.step,
     unlocked: v.unlocked,
     correct: [...v.correct],
@@ -52,26 +61,30 @@ export function moveCheckpoint(
     direction === "back"
       ? Math.max(0, cp.step - 1)
       : cp.step < cp.unlocked || ready
-        ? Math.min(STACK_FLOW_LAST, cp.step + 1)
+        ? Math.min(flowLast(cp.kind), cp.step + 1)
         : cp.step;
   if (step === cp.step) return cp;
   return { ...cp, step, unlocked: Math.max(cp.unlocked, step) };
 }
 export function markCorrect(cp: FlowCheckpoint, index: number): FlowCheckpoint {
-  if (index !== cp.step - 10 || index < 0 || index > 6) return cp;
+  if (index !== cp.step - 10 || index < 0 || index >= cp.correct.length)
+    return cp;
   const correct = [...cp.correct];
   correct[index] = true;
   return { ...cp, correct };
 }
-export function flowScreen(step: number): {
+export function flowScreen(
+  step: number,
+  kind: FlowCheckpoint["kind"] = "stack-flow-v1",
+): {
   kind: "intro" | "predict" | "operate" | "discover" | "question" | "results";
   stage?: number;
   question?: number;
 } {
-  if (!Number.isInteger(step) || step < 0 || step > STACK_FLOW_LAST)
+  if (!Number.isInteger(step) || step < 0 || step > flowLast(kind))
     throw new RangeError("Unknown lesson screen.");
   if (step === 0) return { kind: "intro" };
-  if (step === STACK_FLOW_LAST) return { kind: "results" };
+  if (step === flowLast(kind)) return { kind: "results" };
   if (step >= 10) return { kind: "question", question: step - 10 };
   const offset = step - 1;
   return {

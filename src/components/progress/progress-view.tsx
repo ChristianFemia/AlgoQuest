@@ -91,8 +91,8 @@ export function ProgressOverview({
             Quizzes and prediction challenges require every answer correct in
             one practice session. Sorting Detective completes after all three
             cases. Best scores stay saved; individual selections do not. Stacks
-            also remembers its lesson checkpoint and correctly answered
-            questions. No streaks or timers.
+            and Queues also remember their lesson checkpoints and correctly
+            answered questions. No streaks or timers.
           </p>
           <div className="progress-list">
             {states.map((spec) => (

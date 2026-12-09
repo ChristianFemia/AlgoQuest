@@ -16,7 +16,11 @@ export const progressLessons = lessons
   .map((l) => ({
     slug: l.slug,
     title: l.title,
-    checkpoint: l.visualizer === "stack",
+    checkpoint: l.visualizer === "stack" || l.visualizer === "queue",
+    checkpointKind:
+      l.visualizer === "queue"
+        ? ("queue-flow-v1" as const)
+        : ("stack-flow-v1" as const),
     activities: [
       { id: "quiz", total: l.quizzes.length },
       ...l.challenges.map((c) => ({

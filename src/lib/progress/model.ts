@@ -21,6 +21,7 @@ export type ProgressSpec = {
   slug: string;
   activities: readonly ActivitySpec[];
   checkpoint?: boolean;
+  checkpointKind?: FlowCheckpoint["kind"];
 };
 export const emptyProgress = (): ProgressData => ({ version: 1, lessons: {} });
 function record(value: unknown): value is Record<string, unknown> {
@@ -64,7 +65,10 @@ export function parseProgress(
         };
       }
       const checkpoint = spec.checkpoint
-        ? parseCheckpoint(entry.checkpoint)
+        ? parseCheckpoint(
+            entry.checkpoint,
+            spec.checkpointKind ?? "stack-flow-v1",
+          )
         : undefined;
       clean.lessons[spec.slug] = {
         activities,
@@ -141,7 +145,10 @@ export function saveCheckpoint(
   value: FlowCheckpoint,
   specs: readonly ProgressSpec[],
 ): ProgressData {
-  const checkpoint = parseCheckpoint(value);
+  const spec = specs.find((s) => s.slug === slug && s.checkpoint);
+  const checkpoint = spec
+    ? parseCheckpoint(value, spec.checkpointKind ?? "stack-flow-v1")
+    : undefined;
   if (!checkpoint || !specs.some((s) => s.slug === slug && s.checkpoint))
     return data;
   return {

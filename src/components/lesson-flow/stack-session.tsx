@@ -1,11 +1,9 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { FlowQuestion } from "./flow-question";
+import { LessonSession } from "./lesson-session";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import type { QuizQuestion } from "@/types/lesson";
-import {
-  useProgress,
-  LessonVisit,
-} from "@/components/progress/progress-provider";
 import { Pip } from "@/components/adventures/pip";
 import { GearIcon } from "@/components/adventures/stack-adventure";
 import {
@@ -14,14 +12,7 @@ import {
   missionReducer,
   type MissionState,
 } from "@/lib/algorithms/stack-mission";
-import {
-  freshCheckpoint,
-  moveCheckpoint,
-  markCorrect,
-  flowScreen,
-  STACK_FLOW_LAST,
-  type FlowCheckpoint,
-} from "@/lib/lesson-flow/checkpoint";
+import { flowScreen, type FlowCheckpoint } from "@/lib/lesson-flow/checkpoint";
 import { useLayoutMotion } from "@/hooks/use-layout-motion";
 const SLUG = "data-structures/stacks";
 const challenge: QuizQuestion = {
@@ -79,88 +70,6 @@ function Inventory({
       {compact && state.items.length > 2 && (
         <p className="flow-inventory-more">
           {state.items.length - 2} more items below
-        </p>
-      )}
-    </div>
-  );
-}
-function Question({
-  question,
-  onCorrect,
-  mastered,
-}: {
-  question: QuizQuestion;
-  onCorrect: () => void;
-  mastered: boolean;
-}) {
-  const [choice, setChoice] = useState<number | null>(null);
-  const [checked, setChecked] = useState(false);
-  const correct = choice === question.correctIndex;
-  return (
-    <div className="flow-question">
-      <form
-        id="flow-question-form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (choice === null) return;
-          setChecked(true);
-          if (correct) onCorrect();
-        }}
-      >
-        <fieldset>
-          <legend>{question.prompt}</legend>
-          {question.options.map((option, i) => (
-            <label
-              className={`flow-choice ${checked && i === choice ? (correct ? "choice-right" : "choice-retry") : ""}`}
-              key={option}
-            >
-              <input
-                type="radio"
-                name={question.id}
-                checked={choice === i}
-                disabled={checked}
-                onChange={() => setChoice(i)}
-              />
-              <span>{option}</span>
-            </label>
-          ))}
-        </fieldset>
-        {!checked ? (
-          <button
-            className="flow-check"
-            type="submit"
-            disabled={choice === null}
-          >
-            Check answer
-          </button>
-        ) : (
-          <div
-            className={`flow-feedback ${correct ? "is-right" : "is-retry"}`}
-            role="status"
-          >
-            <strong>
-              {correct
-                ? "You’ve got it."
-                : "A useful mistake. Let’s unpack it."}
-            </strong>
-            <p>{question.explanation}</p>
-            {!correct && (
-              <button
-                type="button"
-                onClick={() => {
-                  setChecked(false);
-                  setChoice(null);
-                }}
-              >
-                Try again
-              </button>
-            )}
-          </div>
-        )}
-      </form>
-      {mastered && !checked && (
-        <p className="flow-restored">
-          You already answered this correctly. Continue, or practise it again.
         </p>
       )}
     </div>
@@ -254,7 +163,7 @@ function Screen({
         <h1 id="flow-title" tabIndex={-1}>
           {index === 0 ? "You call the next move." : "What’s clicking?"}
         </h1>
-        <Question
+        <FlowQuestion
           question={q}
           mastered={cp.correct[index]}
           onCorrect={() => onCorrect(index)}
@@ -447,197 +356,17 @@ export function StackSession({
   notes: ReactNode;
   sandbox: ReactNode;
 }) {
-  const { data, status, store } = useProgress();
-  const cp = data.lessons[SLUG]?.checkpoint ?? freshCheckpoint();
-  const [mode, setMode] = useState<"lesson" | "notes" | "sandbox">("lesson");
-  const [restart, setRestart] = useState(false);
-  const panel = useRef<HTMLDivElement>(null);
-  const previous = useRef(`${cp.step}:${mode}`);
-  const question = flowScreen(cp.step).question;
-  const canContinue =
-    cp.step < cp.unlocked ||
-    ["intro", "discover"].includes(flowScreen(cp.step).kind) ||
-    (question !== undefined && cp.correct[question]);
-  useEffect(() => {
-    const key = `${cp.step}:${mode}`;
-    if (previous.current !== key) {
-      panel.current?.scrollTo({ top: 0, behavior: "instant" });
-      panel.current
-        ?.querySelector<HTMLElement>("#flow-title, h1, h2")
-        ?.focus({ preventScroll: true });
-      previous.current = key;
-    }
-  }, [cp.step, mode]);
-  function navigate(direction: "next" | "back") {
-    const next = moveCheckpoint(cp, direction, canContinue);
-    if (next !== cp) {
-      store.checkpoint(SLUG, next);
-    }
-  }
-  function correct(index: number) {
-    const next = markCorrect(cp, index);
-    store.checkpoint(SLUG, next);
-    if (index === 0)
-      store.result(SLUG, "stack-prediction", {
-        best: 1,
-        total: 1,
-        complete: true,
-      });
-    else {
-      const score = next.correct.slice(1).filter(Boolean).length;
-      store.result(SLUG, "quiz", {
-        best: score,
-        total: 6,
-        complete: score === 6,
-      });
-    }
-  }
-  if (status === "loading")
-    return (
-      <main id="main" className="stack-flow flow-loading">
-        <p role="status">Finding your place in the lesson…</p>
-      </main>
-    );
   return (
-    <main id="main" className="stack-flow">
-      <LessonVisit slug={SLUG} />
-      <div className="flow-top">
-        <Link href="/learn" className="flow-exit">
-          Exit lesson
-        </Link>
-        <div className="flow-top-title">
-          <strong>Stacks · The Signal Run</strong>
-          <span>
-            {mode === "lesson"
-              ? `Step ${cp.step + 1} of ${STACK_FLOW_LAST + 1}`
-              : mode === "notes"
-                ? "Field notes"
-                : "Free-play sandbox"}
-          </span>
-        </div>
-        <div className="flow-tabs" aria-label="Lesson resources">
-          {(["lesson", "notes", "sandbox"] as const).map((tab) => (
-            <button
-              type="button"
-              key={tab}
-              aria-pressed={mode === tab}
-              onClick={() => setMode(tab)}
-            >
-              {tab === "lesson"
-                ? "Lesson"
-                : tab === "notes"
-                  ? "Notes"
-                  : "Sandbox"}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div
-        className="flow-progress"
-        role="progressbar"
-        aria-label="Lesson steps finished"
-        aria-valuemin={0}
-        aria-valuemax={STACK_FLOW_LAST}
-        aria-valuenow={cp.unlocked}
-      >
-        <span style={{ width: `${(cp.unlocked / STACK_FLOW_LAST) * 100}%` }} />
-      </div>
-      <div
-        ref={panel}
-        className="flow-viewport"
-        tabIndex={0}
-        role="region"
-        aria-label={
-          mode === "lesson" ? "Current lesson activity" : "Lesson reference"
-        }
-      >
-        {mode === "lesson" ? (
-          <div className="flow-screen" key={cp.step}>
-            <Screen
-              cp={cp}
-              quizzes={quizzes}
-              onReady={() =>
-                store.checkpoint(SLUG, {
-                  ...cp,
-                  unlocked: Math.max(
-                    cp.unlocked,
-                    Math.min(STACK_FLOW_LAST, cp.step + 1),
-                  ),
-                })
-              }
-              onCorrect={correct}
-            />
-          </div>
-        ) : (
-          <div className="flow-reference">
-            {mode === "notes" ? notes : sandbox}
-          </div>
-        )}
-      </div>
-      <footer className="flow-footer">
-        <div className="flow-saving" role="status">
-          {status === "memory"
-            ? "Saving unavailable · this visit only"
-            : "Place and progress saved on this browser"}
-          <button
-            type="button"
-            className="flow-restart"
-            onClick={() => setRestart((v) => !v)}
-          >
-            Start over
-          </button>
-        </div>
-        {restart ? (
-          <div
-            className="flow-restart-confirm"
-            role="group"
-            aria-label="Restart lesson"
-          >
-            <span>Restart the lesson? Saved best scores will stay.</span>
-            <button
-              type="button"
-              onClick={() => {
-                store.checkpoint(SLUG, freshCheckpoint());
-                setMode("lesson");
-                setRestart(false);
-              }}
-            >
-              Restart lesson
-            </button>
-            <button type="button" onClick={() => setRestart(false)}>
-              Keep my place
-            </button>
-          </div>
-        ) : mode !== "lesson" ? (
-          <button
-            className="flow-continue"
-            type="button"
-            onClick={() => setMode("lesson")}
-          >
-            Back to lesson
-          </button>
-        ) : (
-          <div className="flow-navigation">
-            <button
-              type="button"
-              disabled={cp.step === 0}
-              onClick={() => navigate("back")}
-            >
-              Back
-            </button>
-            {cp.step < STACK_FLOW_LAST && (
-              <button
-                className="flow-continue"
-                type="button"
-                disabled={!canContinue}
-                onClick={() => navigate("next")}
-              >
-                {cp.step === 0 ? "Let’s begin" : "Continue"}
-              </button>
-            )}
-          </div>
-        )}
-      </footer>
-    </main>
+    <LessonSession
+      slug={SLUG}
+      title="Stacks · The Signal Run"
+      checkpointKind="stack-flow-v1"
+      challengeId="stack-prediction"
+      challengeCount={1}
+      quizCount={6}
+      notes={notes}
+      sandbox={sandbox}
+      render={(props) => <Screen {...props} quizzes={quizzes} />}
+    />
   );
 }
