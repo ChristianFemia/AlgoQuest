@@ -34,7 +34,7 @@ npm start
 - Validated lesson registry with eight available lessons.
 - Insertion-sort lesson, worked examples, pseudocode, playback controls, custom integer inputs, and operation counts.
 - Three-case Sorting Detective challenge and six-question quiz with hints, explanations, and retries.
-- Stacks lesson with a card simulator, prediction challenge, and six-question quiz.
+- Stacks lesson with The Signal Run: a three-stage illustrated adventure starring Pip, an animated scout robot, powered by the tested stack engine. Includes a free-play simulator, saved prediction challenge, and six-question quiz.
 - Queue lessons with FIFO and physical-storage views, wraparound, bounded history, capacity controls, challenges, and six-question quizzes.
 - Binary Search and Merge Sort lessons with immutable playback traces, custom inputs, original prediction exercises, six-question quizzes, and explicit complexity assumptions.
 - Linear Search with first-match traces on unsorted input, comparison counts, two prediction challenges, and six quiz questions.

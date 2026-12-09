@@ -1,6 +1,6 @@
 # Next checkpoint: final verification and portfolio
 
-Eight lessons, playful visual styling, and browser-saved progress are implemented. Linear Search and Hash Tables are pushed in `251a1b3`. Saved progress and additional motion are local for review as of December 9, 2026.
+Eight lessons, playful visual styling, and browser-saved progress are implemented. Linear Search and Hash Tables are pushed in `251a1b3`. Saved progress and additional motion are pushed in `4ef50f6`. The Signal Run adventure treatment for Stacks is local for review as of December 9, 2026.
 
 1. Review and authorize committing/pushing the latest feature work.
 2. Verify production deployment, mobile layouts, keyboard access, reduced motion, navigation, and all lesson activities.

@@ -3,8 +3,9 @@ import type { LessonDefinition } from "../types/lesson";
 export const stacksLesson: LessonDefinition = {
   slug: "data-structures/stacks",
   title: "Stacks",
-  summary: "Explore why the last thing in is the first thing out.",
-  audience: "Beginners, ages 12–17",
+  summary:
+    "Help Pip pack for a signal run. Discover why the last thing in is the first thing out.",
+  audience: "Beginners, ages 13–17",
   prerequisites: ["No previous lesson needed"],
   estimatedMinutes: 12,
   tags: ["Data structures"],

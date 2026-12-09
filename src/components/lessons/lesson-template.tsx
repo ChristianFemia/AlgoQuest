@@ -1,3 +1,5 @@
+import { StackAdventure } from "@/components/adventures/stack-adventure";
+import { Pip } from "@/components/adventures/pip";
 import {
   ActivityScope,
   LessonVisit,
@@ -89,26 +91,44 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
       </nav>
       <header className="lesson-hero">
         <div className="lesson-mascot" aria-hidden="true">
-          <TopicGlyph kind={lesson.visualizer} />
+          {lesson.visualizer === "stack" ? (
+            <Pip />
+          ) : (
+            <TopicGlyph kind={lesson.visualizer} />
+          )}
         </div>
         <div className="eyebrow">
           {lesson.tags[0]} · {lesson.estimatedMinutes} min · Beginner-friendly
         </div>
         <h1>
           {lesson.title}.<br />
-          <span>One step at a time.</span>
+          <span>
+            {lesson.visualizer === "stack"
+              ? "Pack for the unexpected."
+              : "One step at a time."}
+          </span>
         </h1>
         <p className="page-intro">
           {lesson.title}: {lesson.summary}
         </p>
         <nav className="lesson-jumps" aria-label="On this page">
-          <a href="#understand">Learn</a>
+          {lesson.visualizer === "stack" && (
+            <a href="#mission">Start the adventure</a>
+          )}
+          <a href="#understand">
+            {lesson.visualizer === "stack" ? "Field notes" : "Learn"}
+          </a>
           <a href="#experiment">Try it</a>
           <a href="#challenge">Challenge</a>
           <a href="#quiz">Quiz</a>
           <a href="#analysis">Go deeper</a>
         </nav>
       </header>
+      {lesson.visualizer === "stack" && (
+        <section id="mission" aria-label="The Signal Run stack adventure">
+          <StackAdventure />
+        </section>
+      )}
       <div className="learning-goals">
         <div>
           <div className="eyebrow">By the end, you can…</div>
