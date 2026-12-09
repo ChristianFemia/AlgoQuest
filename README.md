@@ -34,7 +34,7 @@ npm start
 - Validated lesson registry with eight available lessons, each with a three-chapter Pip adventure.
 - Insertion-sort lesson, worked examples, pseudocode, playback controls, custom integer inputs, and operation counts.
 - Three-case Sorting Detective challenge and six-question quiz with hints, explanations, and retries.
-- Stacks lesson with The Signal Run: a three-stage illustrated adventure starring Pip, an animated scout robot, powered by the tested stack engine. Includes a free-play simulator, saved prediction challenge, and six-question quiz.
+- Stacks lesson now pilots an 18-screen guided flow: introduction, separate prediction/experiment/discovery screens, one challenge, one quiz question at a time, and results. Includes Back/Continue, saved checkpoints, Pip, and separate Notes/Sandbox views.
 - Queue lessons with FIFO and physical-storage views, wraparound, bounded history, capacity controls, challenges, and six-question quizzes.
 - Binary Search and Merge Sort lessons with immutable playback traces, custom inputs, original prediction exercises, six-question quizzes, and explicit complexity assumptions.
 - Linear Search with first-match traces on unsorted input, comparison counts, two prediction challenges, and six quiz questions.
@@ -42,7 +42,7 @@ npm start
 - Pure insertion-sort generator with frozen event snapshots and unit tests.
 - CI workflow for lint, type checking, tests, and build (runs after an approved push).
 
-Browser-saved progress tracks visited labs, best quiz/challenge scores, and completed activities across reloads. `/progress` provides a dashboard, continue links, and a confirmed reset. Individual answers reset for practice. Storage is validated, versioned, and browser-specific; blocked storage falls back to visit-only state. An expanded standalone game catalogue remains optional; adventures and prediction games are embedded in lessons. Adventures are guided practice that restart on reload; saved completion remains tied to the existing quiz and challenge. The homepage includes an interactive insertion-sort demo with playback, stepping, and alternate puzzles. The playful visual theme includes topic colors, animated algorithm states, quiz celebrations, and a visit-level motion toggle that also respects reduced-motion preferences.
+Browser-saved progress tracks visited labs, best quiz/challenge scores, and completed activities across reloads. `/progress` provides a dashboard, continue links, and a confirmed reset. Individual answers reset for practice. Storage is validated, versioned, and browser-specific; blocked storage falls back to visit-only state. An expanded standalone game catalogue remains optional; adventures and prediction games are embedded in lessons. The seven long-form adventures restart on reload. Stacks saves its current lesson screen and correctly answered question flags; it resumes across reloads. Completion remains tied to the existing quiz and challenge. The homepage includes an interactive insertion-sort demo with playback, stepping, and alternate puzzles. The playful visual theme includes topic colors, animated algorithm states, quiz celebrations, and a visit-level motion toggle that also respects reduced-motion preferences.
 
 ## Architecture
 
@@ -60,11 +60,11 @@ The first engine accepts up to 32 safe integers and emits start/select/compare/s
 
 Insertion sort takes O(n) best-case and O(n²) average/worst-case time. Its underlying in-place procedure uses O(1) auxiliary space. This educational generator copies input and stores complete array snapshots: O(n²) best-case and O(n³) worst-case time and retained space, because each event copies O(n) values. Input is capped at 32, bounding traces to 1,056 events. These costs must be distinguished in the portfolio.
 
-No accounts, database, analytics, external fonts, or paid APIs. Progress is stored locally using `algoquest.progress.v1`; it does not sync across devices or origins. No personal information or answers are stored. No original lecture material is published; `lesson-sources/` is ignored. Source filenames/page references belong in internal authoring notes; public lesson exports should omit private provenance details.
+No accounts, database, analytics, external fonts, or paid APIs. Progress is stored locally using `algoquest.progress.v1`; it does not sync across devices or origins. No personal information or selected answer options are stored. Stacks additionally stores its screen index, unlocked checkpoint, and seven correct-question flags for resuming the lesson. No original lecture material is published; `lesson-sources/` is ignored. Source filenames/page references belong in internal authoring notes; public lesson exports should omit private provenance details.
 
 ## Next milestone
 
-See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Stacks, Queues, and Circular Queues were committed and pushed in `a2c9b56`. Binary Search, Merge Sort, and the visual refresh were subsequently pushed. Linear Search and Hash Tables were pushed in `251a1b3`. Saved progress and additional motion are ready for local review. Seven additional lesson adventures are implemented locally for review; see `docs/checkpoint-9.md`.
+See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Stacks, Queues, and Circular Queues were committed and pushed in `a2c9b56`. Binary Search, Merge Sort, and the visual refresh were subsequently pushed. Linear Search and Hash Tables were pushed in `251a1b3`. Saved progress and additional motion are ready for local review. All lesson adventures are pushed in `f792ef5`. The step-by-step Stacks flow is local for review; see `docs/checkpoint-10.md`.
 
 ## Deployment
 

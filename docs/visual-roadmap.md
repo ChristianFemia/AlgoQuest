@@ -20,3 +20,7 @@ The Stacks lesson now prototypes a narrative learning experience: The Signal Run
 ## Curriculum-wide adventures
 
 The approved adventure pattern now covers every lesson. Seven new three-chapter missions use real engine frames, concept-specific boards, predictions, action choices, rewind, and hints. Mission names are surfaced in the catalogue. See `checkpoint-9.md` for coverage and verification.
+
+## One activity at a time
+
+Stacks now pilots an 18-screen lesson player with a fixed progress/navigation frame, discrete prediction/experiment/discovery and question screens, saved checkpoints, and separate notes/sandbox views. Review this complete pilot before converting the remaining lessons. See `checkpoint-10.md`.

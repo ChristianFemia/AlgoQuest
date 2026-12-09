@@ -1,7 +1,7 @@
+import { StackFlow } from "@/components/lesson-flow/stack-flow";
 import { adventureMeta } from "@/content/adventure-meta";
 import { LessonAdventure } from "@/components/adventures/lesson-adventure";
 import type { AdventureKind } from "@/lib/adventures/missions";
-import { StackAdventure } from "@/components/adventures/stack-adventure";
 import { Pip } from "@/components/adventures/pip";
 import {
   ActivityScope,
@@ -75,6 +75,7 @@ const games = {
   "collision-lab": CollisionLab,
 };
 export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
+  if (lesson.visualizer === "stack") return <StackFlow lesson={lesson} />;
   const Visualizer =
     lesson.visualizer && lesson.visualizer in visualizers
       ? visualizers[lesson.visualizer as keyof typeof visualizers]
@@ -120,14 +121,10 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
       </header>
       {lesson.visualizer && (
         <section id="mission" aria-label={`${lesson.title} guided adventure`}>
-          {lesson.visualizer === "stack" ? (
-            <StackAdventure />
-          ) : (
-            <LessonAdventure
-              key={lesson.slug}
-              kind={lesson.visualizer as AdventureKind}
-            />
-          )}
+          <LessonAdventure
+            key={lesson.slug}
+            kind={lesson.visualizer as AdventureKind}
+          />
         </section>
       )}
       <div className="learning-goals">
@@ -169,12 +166,10 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
         <div className="eyebrow">02 / Watch, then try</div>
         <h2>Make the next step make sense.</h2>
         <p className="lesson-intro">
-          {lesson.visualizer === "stack"
-            ? "Push a few labelled cards, then try Peek and Pop. Watch which card stays on top."
-            : lesson.visualizer === "queue" ||
-                lesson.visualizer === "circular-queue"
-              ? "Enqueue a few labelled jobs, then Peek and Dequeue. Use the state history to revisit each action."
-              : "Start with Next to inspect one action at a time. Try a new input and watch the same rules work on different values."}
+          {lesson.visualizer === "queue" ||
+          lesson.visualizer === "circular-queue"
+            ? "Enqueue a few labelled jobs, then Peek and Dequeue. Use the state history to revisit each action."
+            : "Start with Next to inspect one action at a time. Try a new input and watch the same rules work on different values."}
         </p>
         {Visualizer && lesson.algorithm && (
           <Visualizer pseudocode={lesson.algorithm.pseudocode} />

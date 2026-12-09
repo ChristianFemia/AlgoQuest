@@ -1,6 +1,13 @@
+import {
+  parseCheckpoint,
+  type FlowCheckpoint,
+} from "../lesson-flow/checkpoint";
 export const PROGRESS_KEY = "algoquest.progress.v1";
 export type ActivityResult = { best: number; total: number; complete: boolean };
-export type LessonProgress = { activities: Record<string, ActivityResult> };
+export type LessonProgress = {
+  activities: Record<string, ActivityResult>;
+  checkpoint?: FlowCheckpoint;
+};
 export type ProgressData = {
   version: 1;
   lessons: Record<string, LessonProgress>;
@@ -13,6 +20,7 @@ export type ActivitySpec = {
 export type ProgressSpec = {
   slug: string;
   activities: readonly ActivitySpec[];
+  checkpoint?: boolean;
 };
 export const emptyProgress = (): ProgressData => ({ version: 1, lessons: {} });
 function record(value: unknown): value is Record<string, unknown> {
@@ -55,7 +63,13 @@ export function parseProgress(
           complete: result.complete,
         };
       }
-      clean.lessons[spec.slug] = { activities };
+      const checkpoint = spec.checkpoint
+        ? parseCheckpoint(entry.checkpoint)
+        : undefined;
+      clean.lessons[spec.slug] = {
+        activities,
+        ...(checkpoint ? { checkpoint } : {}),
+      };
     }
   } catch {
     /* Broken or unsupported data starts fresh. */
@@ -103,7 +117,10 @@ export function saveResult(
     ...data,
     lessons: {
       ...data.lessons,
-      [slug]: { activities: { ...data.lessons[slug]?.activities, [id]: next } },
+      [slug]: {
+        ...data.lessons[slug],
+        activities: { ...data.lessons[slug]?.activities, [id]: next },
+      },
     },
   };
 }
@@ -115,5 +132,27 @@ export function lessonCompletion(data: ProgressData, spec: ProgressSpec) {
     total: spec.activities.length,
     started: !!data.lessons[spec.slug],
     complete: done === spec.activities.length && done > 0,
+  };
+}
+
+export function saveCheckpoint(
+  data: ProgressData,
+  slug: string,
+  value: FlowCheckpoint,
+  specs: readonly ProgressSpec[],
+): ProgressData {
+  const checkpoint = parseCheckpoint(value);
+  if (!checkpoint || !specs.some((s) => s.slug === slug && s.checkpoint))
+    return data;
+  return {
+    ...data,
+    lessons: {
+      ...data.lessons,
+      [slug]: {
+        ...data.lessons[slug],
+        activities: { ...data.lessons[slug]?.activities },
+        checkpoint,
+      },
+    },
   };
 }

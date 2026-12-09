@@ -1,9 +1,11 @@
+import type { FlowCheckpoint } from "../lesson-flow/checkpoint";
 import {
   PROGRESS_KEY,
   emptyProgress,
   parseProgress,
   visitLesson,
   saveResult,
+  saveCheckpoint,
   type ProgressData,
   type ProgressSpec,
   type ActivityResult,
@@ -76,6 +78,8 @@ export function createProgressStore(specs: readonly ProgressSpec[]) {
     visit: (slug: string) => update((d) => visitLesson(d, slug, specs)),
     result: (slug: string, id: string, r: ActivityResult) =>
       update((d) => saveResult(d, slug, id, r, specs)),
+    checkpoint: (slug: string, value: FlowCheckpoint) =>
+      update((d) => saveCheckpoint(d, slug, value, specs)),
     reset: () => persist(emptyProgress(), true),
   };
 }

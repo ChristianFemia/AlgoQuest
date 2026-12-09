@@ -90,8 +90,9 @@ export function ProgressOverview({
             A lab is complete when its quiz and all challenges are complete.
             Quizzes and prediction challenges require every answer correct in
             one practice session. Sorting Detective completes after all three
-            cases. Best scores stay saved; individual answers do not. No streaks
-            or timers.
+            cases. Best scores stay saved; individual selections do not. Stacks
+            also remembers its lesson checkpoint and correctly answered
+            questions. No streaks or timers.
           </p>
           <div className="progress-list">
             {states.map((spec) => (

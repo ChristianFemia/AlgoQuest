@@ -16,6 +16,7 @@ export const progressLessons = lessons
   .map((l) => ({
     slug: l.slug,
     title: l.title,
+    checkpoint: l.visualizer === "stack",
     activities: [
       { id: "quiz", total: l.quizzes.length },
       ...l.challenges.map((c) => ({
