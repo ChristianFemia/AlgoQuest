@@ -1,3 +1,4 @@
+import { adventureMeta } from "@/content/adventure-meta";
 import { ProgressBadge } from "@/components/progress/progress-view";
 import { progressLessons } from "@/content/progress-specs";
 import Link from "next/link";
@@ -34,10 +35,15 @@ export function ModuleCatalogue({
           </Heading>
           <p>{lesson.summary}</p>
           <div className="module-features">
-            <span>Learn</span>
+            <span>Adventure</span>
             <span>Experiment</span>
             <span>Play</span>
           </div>
+          {lesson.visualizer && (
+            <p className="module-adventure">
+              ✦ {adventureMeta[lesson.visualizer].name}
+            </p>
+          )}
           <div className="card-bottom">
             <span>
               {lesson.reviewStatus === "published" ? (

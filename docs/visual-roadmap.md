@@ -16,3 +16,7 @@ Saved progress now provides real completion feedback. Viewport entrances, floati
 ## Adventure direction
 
 The Stacks lesson now prototypes a narrative learning experience: The Signal Run, a three-stage gear-tube mission with Pip, an original animated SVG companion. Future topics can reuse the predict → experiment → discover structure and character states, with concept-specific scenes. Review this representative treatment before extending the whole catalogue. See `checkpoint-8.md`.
+
+## Curriculum-wide adventures
+
+The approved adventure pattern now covers every lesson. Seven new three-chapter missions use real engine frames, concept-specific boards, predictions, action choices, rewind, and hints. Mission names are surfaced in the catalogue. See `checkpoint-9.md` for coverage and verification.

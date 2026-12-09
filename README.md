@@ -31,7 +31,7 @@ npm start
 
 - Responsive homepage, catalogue, shared navigation/footer, About page.
 - Clear upcoming labels; draft lessons are not linked as working activities.
-- Validated lesson registry with eight available lessons.
+- Validated lesson registry with eight available lessons, each with a three-chapter Pip adventure.
 - Insertion-sort lesson, worked examples, pseudocode, playback controls, custom integer inputs, and operation counts.
 - Three-case Sorting Detective challenge and six-question quiz with hints, explanations, and retries.
 - Stacks lesson with The Signal Run: a three-stage illustrated adventure starring Pip, an animated scout robot, powered by the tested stack engine. Includes a free-play simulator, saved prediction challenge, and six-question quiz.
@@ -42,7 +42,7 @@ npm start
 - Pure insertion-sort generator with frozen event snapshots and unit tests.
 - CI workflow for lint, type checking, tests, and build (runs after an approved push).
 
-Browser-saved progress tracks visited labs, best quiz/challenge scores, and completed activities across reloads. `/progress` provides a dashboard, continue links, and a confirmed reset. Individual answers reset for practice. Storage is validated, versioned, and browser-specific; blocked storage falls back to visit-only state. An expanded standalone game catalogue remains optional; prediction games are embedded in lessons. The homepage includes an interactive insertion-sort demo with playback, stepping, and alternate puzzles. The playful visual theme includes topic colors, animated algorithm states, quiz celebrations, and a visit-level motion toggle that also respects reduced-motion preferences.
+Browser-saved progress tracks visited labs, best quiz/challenge scores, and completed activities across reloads. `/progress` provides a dashboard, continue links, and a confirmed reset. Individual answers reset for practice. Storage is validated, versioned, and browser-specific; blocked storage falls back to visit-only state. An expanded standalone game catalogue remains optional; adventures and prediction games are embedded in lessons. Adventures are guided practice that restart on reload; saved completion remains tied to the existing quiz and challenge. The homepage includes an interactive insertion-sort demo with playback, stepping, and alternate puzzles. The playful visual theme includes topic colors, animated algorithm states, quiz celebrations, and a visit-level motion toggle that also respects reduced-motion preferences.
 
 ## Architecture
 
@@ -64,7 +64,7 @@ No accounts, database, analytics, external fonts, or paid APIs. Progress is stor
 
 ## Next milestone
 
-See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Stacks, Queues, and Circular Queues were committed and pushed in `a2c9b56`. Binary Search, Merge Sort, and the visual refresh were subsequently pushed. Linear Search and Hash Tables were pushed in `251a1b3`. Saved progress and additional motion are ready for local review.
+See `docs/next-milestone.md`. The insertion-sort lesson is available locally and on the live deployment. Stacks, Queues, and Circular Queues were committed and pushed in `a2c9b56`. Binary Search, Merge Sort, and the visual refresh were subsequently pushed. Linear Search and Hash Tables were pushed in `251a1b3`. Saved progress and additional motion are ready for local review. Seven additional lesson adventures are implemented locally for review; see `docs/checkpoint-9.md`.
 
 ## Deployment
 

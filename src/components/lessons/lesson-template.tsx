@@ -1,3 +1,6 @@
+import { adventureMeta } from "@/content/adventure-meta";
+import { LessonAdventure } from "@/components/adventures/lesson-adventure";
+import type { AdventureKind } from "@/lib/adventures/missions";
 import { StackAdventure } from "@/components/adventures/stack-adventure";
 import { Pip } from "@/components/adventures/pip";
 import {
@@ -13,7 +16,6 @@ import {
   CollisionLab,
 } from "@/components/games/linear-hash-challenges";
 import { LinearHashAnalysis } from "./linear-hash-analysis";
-import { TopicGlyph } from "@/components/playground/topic-glyph";
 import {
   BinarySearchVisualizer,
   MergeSortVisualizer,
@@ -91,11 +93,7 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
       </nav>
       <header className="lesson-hero">
         <div className="lesson-mascot" aria-hidden="true">
-          {lesson.visualizer === "stack" ? (
-            <Pip />
-          ) : (
-            <TopicGlyph kind={lesson.visualizer} />
-          )}
+          <Pip />
         </div>
         <div className="eyebrow">
           {lesson.tags[0]} · {lesson.estimatedMinutes} min · Beginner-friendly
@@ -103,8 +101,8 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
         <h1>
           {lesson.title}.<br />
           <span>
-            {lesson.visualizer === "stack"
-              ? "Pack for the unexpected."
+            {lesson.visualizer
+              ? adventureMeta[lesson.visualizer].tagline
               : "One step at a time."}
           </span>
         </h1>
@@ -112,21 +110,24 @@ export function LessonTemplate({ lesson }: { lesson: LessonDefinition }) {
           {lesson.title}: {lesson.summary}
         </p>
         <nav className="lesson-jumps" aria-label="On this page">
-          {lesson.visualizer === "stack" && (
-            <a href="#mission">Start the adventure</a>
-          )}
-          <a href="#understand">
-            {lesson.visualizer === "stack" ? "Field notes" : "Learn"}
-          </a>
+          <a href="#mission">Start the adventure</a>
+          <a href="#understand">Field notes</a>
           <a href="#experiment">Try it</a>
           <a href="#challenge">Challenge</a>
           <a href="#quiz">Quiz</a>
           <a href="#analysis">Go deeper</a>
         </nav>
       </header>
-      {lesson.visualizer === "stack" && (
-        <section id="mission" aria-label="The Signal Run stack adventure">
-          <StackAdventure />
+      {lesson.visualizer && (
+        <section id="mission" aria-label={`${lesson.title} guided adventure`}>
+          {lesson.visualizer === "stack" ? (
+            <StackAdventure />
+          ) : (
+            <LessonAdventure
+              key={lesson.slug}
+              kind={lesson.visualizer as AdventureKind}
+            />
+          )}
         </section>
       )}
       <div className="learning-goals">

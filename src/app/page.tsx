@@ -70,7 +70,7 @@ export default function Home() {
             </h2>
           </div>
           <p className="catalogue-note">
-            Eight ways to train your intuition.
+            Eight adventures to train your intuition.
             <br />
             Go in order, or follow your curiosity.
           </p>
