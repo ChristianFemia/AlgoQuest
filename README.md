@@ -29,7 +29,8 @@ npm start
 
 ## Current checkpoint
 
-- Responsive homepage, catalogue, shared navigation/footer, About page.
+- Responsive mission-control homepage with Pip, saved-progress summary, hands-on demo, catalogue, shared navigation/footer, and About page.
+- Shared visual action feedback across all lessons: Pip reactions, success/retry board outlines, experiment celebrations, and quiz explanations. Motion controls and reduced-motion preferences disable the effects.
 - Clear upcoming labels; draft lessons are not linked as working activities.
 - Validated lesson registry with eight available lessons, each with a three-chapter Pip adventure.
 - Insertion-sort lesson, worked examples, pseudocode, playback controls, custom integer inputs, and operation counts.

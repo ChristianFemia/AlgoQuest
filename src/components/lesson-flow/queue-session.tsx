@@ -2,6 +2,11 @@
 import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import type { QuizQuestion } from "@/types/lesson";
+import {
+  ActionReaction,
+  BoardReaction,
+  type Reaction,
+} from "./action-reaction";
 import { LessonSession } from "./lesson-session";
 import { FlowQuestion } from "./flow-question";
 import { Pip } from "@/components/adventures/pip";
@@ -58,6 +63,8 @@ function Operation({
 }) {
   const [index, setIndex] = useState(cleared ? chapter.frames.length - 1 : 0);
   const [message, setMessage] = useState("");
+  const [turn, setTurn] = useState(0);
+  const [reaction, setReaction] = useState<Reaction>("idle");
   const done = index === chapter.frames.length - 1;
   const actions = [
     ...new Set([
@@ -68,11 +75,16 @@ function Operation({
   ];
   function act(action: string) {
     if (done) return;
+    setTurn((v) => v + 1);
     const next = chapter.frames[index + 1];
     if (action !== next.action) {
+      setReaction("retry");
       setMessage(`That is not the next mission step. ${chapter.hint}`);
       return;
     }
+    setReaction(
+      index + 1 === chapter.frames.length - 1 ? "complete" : "success",
+    );
     setIndex(index + 1);
     setMessage(next.message);
     if (index + 1 === chapter.frames.length - 1) onReady();
@@ -97,22 +109,21 @@ function Operation({
             </button>
           ))}
         </div>
-        <p className="flow-operation-feedback" role="status">
+        <ActionReaction reaction={reaction} turn={turn}>
           {message ||
             (done
               ? "Experiment complete. Continue to discover the rule."
               : "Choose the next operation in this mission.")}
-        </p>
+        </ActionReaction>
         <p className="flow-small">
           {done
             ? "Ready to continue."
             : `Next mission step: ${chapter.frames[index + 1].action}`}
         </p>
-        <div className="flow-mini-pip">
-          <Pip mood={done ? "cheer" : message ? "thinking" : "curious"} />
-        </div>
       </div>
-      <DispatchBoard frame={chapter.frames[index]} />
+      <BoardReaction reaction={reaction} turn={turn}>
+        <DispatchBoard frame={chapter.frames[index]} />
+      </BoardReaction>
     </div>
   );
 }

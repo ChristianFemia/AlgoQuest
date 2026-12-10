@@ -2,6 +2,11 @@
 import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import type { QuizQuestion } from "@/types/lesson";
+import {
+  ActionReaction,
+  BoardReaction,
+  type Reaction,
+} from "./action-reaction";
 import { LessonSession } from "./lesson-session";
 import { FlowQuestion } from "./flow-question";
 import { Pip } from "@/components/adventures/pip";
@@ -60,15 +65,22 @@ function Experiment({
 }) {
   const [index, setIndex] = useState(cleared ? chapter.frames.length - 1 : 0);
   const [retry, setRetry] = useState(false);
+  const [turn, setTurn] = useState(0);
+  const [reaction, setReaction] = useState<Reaction>("idle");
   const [hint, setHint] = useState(false);
   const done = index === chapter.frames.length - 1;
   const frame = chapter.frames[index];
   function act(action: string) {
     if (done) return;
+    setTurn((v) => v + 1);
     if (action !== chapter.frames[index + 1].action) {
       setRetry(true);
+      setReaction("retry");
       return;
     }
+    setReaction(
+      index + 1 === chapter.frames.length - 1 ? "complete" : "success",
+    );
     setIndex(index + 1);
     setRetry(false);
     if (index + 1 === chapter.frames.length - 1) onReady();
@@ -83,11 +95,11 @@ function Experiment({
         <p className="flow-small">
           Engine step {index + 1} of {chapter.frames.length}
         </p>
-        <p className="flow-engine-event" role="status">
+        <ActionReaction reaction={reaction} turn={turn}>
           {retry
             ? `That does not match the next step. ${chapter.hint} The data has not changed.`
             : frame.message}
-        </p>
+        </ActionReaction>
         <div className="flow-operation-buttons">
           {operationChoices(adventure, chapter, index).map((action) => (
             <button key={action} type="button" onClick={() => act(action)}>
@@ -107,6 +119,8 @@ function Experiment({
               onClick={() => {
                 setIndex(index - 1);
                 setRetry(false);
+                setReaction("idle");
+                setTurn((v) => v + 1);
               }}
             >
               Rewind one step
@@ -127,11 +141,10 @@ function Experiment({
             <strong>Next action:</strong> {chapter.frames[index + 1].action}
           </p>
         )}
-        <div className="flow-mini-pip">
-          <Pip mood={done ? "cheer" : retry ? "encourage" : "thinking"} />
-        </div>
       </div>
-      <MissionBoard adventure={adventure} frame={frame} />
+      <BoardReaction reaction={reaction} turn={turn}>
+        <MissionBoard adventure={adventure} frame={frame} />
+      </BoardReaction>
     </div>
   );
 }

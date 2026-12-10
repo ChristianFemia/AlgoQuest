@@ -1,4 +1,9 @@
 "use client";
+import {
+  ActionReaction,
+  BoardReaction,
+  type Reaction,
+} from "./action-reaction";
 import { FlowQuestion } from "./flow-question";
 import { LessonSession } from "./lesson-session";
 import { useState, type ReactNode } from "react";
@@ -101,6 +106,8 @@ function Screen({
         }),
   );
   const [feedback, setFeedback] = useState("");
+  const [turn, setTurn] = useState(0);
+  const [reaction, setReaction] = useState<Reaction>("idle");
   if (screen.kind === "intro")
     return (
       <div className="flow-welcome">
@@ -179,6 +186,14 @@ function Screen({
         : "Here’s the discovery.";
   function operate(action: Parameters<typeof missionReducer>[1]) {
     const next = missionReducer(state, action);
+    setTurn((v) => v + 1);
+    setReaction(
+      next.done
+        ? "complete"
+        : next.last?.status === "success"
+          ? "success"
+          : "retry",
+    );
     setState(next);
     setFeedback(
       next.done
@@ -305,15 +320,12 @@ function Screen({
                 </>
               )}
             </div>
-            <p className="flow-operation-feedback" role="status">
+            <ActionReaction reaction={reaction} turn={turn}>
               {feedback ||
                 (state.done
                   ? "You completed this experiment. Continue or go Back to review."
                   : "Choose an action and watch the inventory change.")}
-            </p>
-            <div className="flow-mini-pip">
-              <Pip mood={state.done ? "cheer" : state.reaction} />
-            </div>
+            </ActionReaction>
           </>
         ) : (
           <>
@@ -340,10 +352,12 @@ function Screen({
           </>
         )}
       </div>
-      <Inventory
-        compact={screen.kind === "predict"}
-        state={screen.kind === "predict" ? startMission(stage) : state}
-      />
+      <BoardReaction reaction={reaction} turn={turn}>
+        <Inventory
+          compact={screen.kind === "predict"}
+          state={screen.kind === "predict" ? startMission(stage) : state}
+        />
+      </BoardReaction>
     </div>
   );
 }

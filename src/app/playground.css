@@ -3994,3 +3994,501 @@ body:has(.stack-flow) .site-footer {
     min-width: 55px;
   }
 }
+
+/* Mission control shares the lesson player's lavender, ink, lime, and Pip. */
+.quest-launch {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  padding: 64px 0 48px;
+}
+.quest-launch h1 {
+  font-size: clamp(48px, 5.6vw, 78px);
+  line-height: 1.04;
+  letter-spacing: -3.5px;
+  margin: 25px 0;
+}
+.quest-launch h1 span,
+.quest-demo h2 span {
+  color: #7042dd;
+}
+.quest-launch-copy > p,
+.quest-demo > div > p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #57516c;
+  max-width: 480px;
+}
+.quest-launch-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 2px solid #322945;
+  border-radius: 30px;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    #625083 0%,
+    #343049 50%,
+    #242137 100%
+  );
+  color: #f5efff;
+  box-shadow: 7px 8px 0 #d8ccf3;
+  padding: 24px;
+}
+.launch-scene-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #dcd4ee;
+}
+.launch-scene-top > span:first-child {
+  color: #d5ff91;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.launch-scene-top i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d5ff91;
+  box-shadow: 0 0 12px #d5ff91;
+}
+.launch-pip {
+  width: 190px;
+  margin: 14px auto -10px;
+  position: relative;
+  z-index: 1;
+}
+.launch-pip .pip {
+  width: 100%;
+}
+.launch-orbit {
+  position: absolute;
+  inset: 75px 40px auto;
+  height: 150px;
+  border: 1px solid #b4a0d34a;
+  border-radius: 50%;
+  transform: rotate(-14deg);
+}
+.launch-orbit span {
+  position: absolute;
+  color: #d5ff91;
+  font-size: 27px;
+  animation: launch-twinkle 3s ease-in-out infinite alternate;
+}
+.launch-orbit span:nth-child(2) {
+  right: 0;
+  top: 70px;
+  animation-delay: -1s;
+}
+.launch-orbit span:nth-child(3) {
+  left: 45%;
+  bottom: -10px;
+  animation-delay: -2s;
+}
+.launch-cargo {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+  margin: 0 0 22px;
+}
+.launch-cargo span {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 2px solid #cdb9e1;
+  background: #e8dcfa;
+  color: #322945;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #1e192e;
+  font-weight: 900;
+  font-size: 22px;
+}
+.launch-cargo span:nth-child(2) {
+  background: #d5ff91;
+  transform: translateY(-8px) rotate(-7deg);
+}
+.launch-cargo span:nth-child(4) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #d5ff91;
+}
+.launch-cargo span:last-child {
+  background: #675087;
+  color: white;
+  border-style: dashed;
+}
+.launch-brief {
+  border-top: 1px solid #a08ab642;
+  padding-top: 20px;
+}
+.launch-brief .eyebrow {
+  color: #d5ff91;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.launch-brief h2 {
+  font-size: 28px;
+  line-height: 1.16;
+  letter-spacing: -0.7px;
+  margin: 10px 0;
+}
+.launch-brief p {
+  font-size: 14px;
+  color: #d2c7e3;
+}
+.launch-brief a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 14px;
+  background: #d5ff91;
+  color: #29223a;
+  padding: 13px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.18s;
+}
+.launch-brief a:hover {
+  transform: translateY(-3px);
+}
+.quest-home-progress .progress-overview {
+  margin: 15px 0 40px;
+  border-radius: 24px;
+}
+.quest-loop {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 16px 0 40px;
+}
+.quest-loop > div {
+  padding: 20px 22px;
+  border: 1px solid #d9cdeb;
+  border-radius: 20px;
+  background: #eee7f955;
+}
+.quest-loop > div > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #c6b7e8;
+  border-radius: 10px;
+  background: #e6dafb;
+  color: #7042dd;
+  font-weight: 900;
+  font-size: 12px;
+  margin-bottom: 15px;
+  transform: rotate(-5deg);
+}
+.quest-loop strong {
+  font-size: 17px;
+}
+.quest-loop p {
+  font-size: 14px;
+  color: #655b77;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+.quest-demo {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr;
+  gap: 85px;
+  align-items: center;
+  padding: 60px 0 85px;
+  scroll-margin-top: 110px;
+}
+.quest-demo h2 {
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin: 18px 0;
+}
+.quest-demo .hero-lab {
+  transform: none;
+}
+.quest-signoff {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: #e8ddf7;
+  border: 1px solid #c6b7e8;
+  border-radius: 26px;
+  padding: 24px 30px;
+  margin: 30px 0 65px;
+}
+.quest-signoff > .pip {
+  width: 95px;
+  flex-shrink: 0;
+}
+.quest-signoff h2 {
+  font-size: 26px;
+  margin: 0 0 7px;
+  letter-spacing: -0.7px;
+}
+.quest-signoff p {
+  margin: 0;
+  color: #655b77;
+}
+.quest-signoff .button {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+@keyframes launch-twinkle {
+  from {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Action feedback persists as text; only its entrance is animated. */
+.action-reaction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  padding: 12px 14px;
+  border: 1px solid #d6c6ec;
+  border-radius: 17px;
+  background: #eee6f8;
+  margin: 15px 0;
+}
+.action-reaction .reaction-partner {
+  flex-shrink: 0;
+  width: 54px;
+}
+.reaction-partner .pip {
+  width: 100%;
+}
+.action-reaction strong {
+  display: block;
+  font-size: 14px;
+  color: #46325f;
+}
+.action-reaction p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 4px 0 0;
+  color: #574a68;
+}
+.reaction-success,
+.reaction-complete {
+  border-color: #b0ce89;
+  background: #edf6df;
+}
+.reaction-success strong,
+.reaction-complete strong {
+  color: #34541e;
+}
+.reaction-retry {
+  border-color: #dac69c;
+  background: #fff4dd;
+}
+.reaction-retry strong {
+  color: #765218;
+}
+.reaction-success .reaction-partner,
+.reaction-complete .reaction-partner {
+  animation: reaction-hop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reaction-retry .reaction-partner {
+  animation: reaction-tilt 0.4s ease-out;
+}
+.reaction-sparks {
+  position: absolute;
+  right: 12px;
+  top: -15px;
+  color: #7042dd;
+  letter-spacing: 8px;
+  animation: reaction-spark 0.65s ease-out both;
+  pointer-events: none;
+}
+.reaction-board {
+  position: relative;
+  min-width: 0;
+  align-self: center;
+  isolation: isolate;
+}
+.board-impact {
+  position: absolute;
+  inset: 0;
+  border: 3px solid transparent;
+  border-radius: 30px;
+  pointer-events: none;
+  z-index: 2;
+}
+.impact-success {
+  animation: board-success 0.55s ease-out;
+}
+.impact-complete {
+  animation: board-success 0.85s ease-out;
+}
+.impact-retry {
+  animation: board-retry 0.45s ease-out;
+}
+.flow-feedback .action-reaction {
+  margin: 0 0 10px;
+}
+@keyframes reaction-hop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  40% {
+    transform: translateY(-10px) rotate(-8deg);
+  }
+  70% {
+    transform: translateY(-3px) rotate(6deg);
+  }
+}
+@keyframes reaction-tilt {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  40% {
+    transform: rotate(-12deg);
+  }
+  70% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes reaction-spark {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.6);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16px) scale(1.2);
+  }
+}
+@keyframes board-success {
+  0% {
+    border-color: #9bcb5e;
+    box-shadow: 0 0 0 0 #bde97e66;
+  }
+  100% {
+    border-color: transparent;
+    box-shadow: 0 0 0 16px #bde97e00;
+  }
+}
+@keyframes board-retry {
+  0%,
+  60% {
+    border-color: #cfac65;
+  }
+  100% {
+    border-color: transparent;
+  }
+}
+@media (max-width: 900px) {
+  .quest-launch {
+    gap: 30px;
+  }
+  .quest-demo {
+    gap: 35px;
+  }
+  .quest-signoff {
+    flex-wrap: wrap;
+  }
+  .quest-signoff .button {
+    margin-left: 0;
+  }
+}
+@media (max-width: 700px) {
+  .quest-launch {
+    grid-template-columns: 1fr;
+    padding-top: 35px;
+    gap: 30px;
+  }
+  .quest-launch h1 {
+    font-size: 50px;
+    letter-spacing: -2.5px;
+  }
+  .quest-launch-copy > p {
+    font-size: 16px;
+  }
+  .quest-launch-scene {
+    padding: 20px;
+  }
+  .launch-pip {
+    width: 150px;
+  }
+  .quest-loop {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .quest-loop > div {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 0 15px;
+    padding: 18px;
+  }
+  .quest-loop > div > span {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .quest-loop p {
+    margin: 5px 0 0;
+  }
+  .quest-demo {
+    grid-template-columns: 1fr;
+    padding: 20px 0 50px;
+    gap: 25px;
+  }
+  .quest-signoff {
+    padding: 20px;
+    gap: 15px;
+  }
+  .quest-signoff > .pip {
+    width: 70px;
+  }
+  .quest-signoff > div {
+    flex: 1;
+  }
+  .quest-signoff h2 {
+    font-size: 22px;
+  }
+  .quest-signoff p {
+    font-size: 14px;
+  }
+  .flow-engine-experiment > .reaction-board {
+    order: -1;
+  }
+  .action-reaction {
+    padding: 10px;
+    gap: 8px;
+  }
+  .action-reaction .reaction-partner {
+    width: 44px;
+  }
+}
+.stack-flow .action-reaction p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  .flow-experiment > .reaction-board {
+    order: -1;
+  }
+}

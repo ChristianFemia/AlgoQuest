@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { ActionReaction } from "./action-reaction";
 import type { QuizQuestion } from "@/types/lesson";
 export function FlowQuestion({
   question,
@@ -14,6 +15,7 @@ export function FlowQuestion({
 }) {
   const [choice, setChoice] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
+  const [turn, setTurn] = useState(0);
   const correct = choice === question.correctIndex;
   return (
     <div className="flow-question">
@@ -23,6 +25,7 @@ export function FlowQuestion({
           e.preventDefault();
           if (choice === null) return;
           setChecked(true);
+          setTurn((v) => v + 1);
           onAttempt?.(correct);
           if (correct) onCorrect();
         }}
@@ -54,16 +57,13 @@ export function FlowQuestion({
             Check answer
           </button>
         ) : (
-          <div
-            className={`flow-feedback ${correct ? "is-right" : "is-retry"}`}
-            role="status"
-          >
-            <strong>
-              {correct
-                ? "You’ve got it."
-                : "A useful mistake. Let’s unpack it."}
-            </strong>
-            <p>{question.explanation}</p>
+          <div className={`flow-feedback ${correct ? "is-right" : "is-retry"}`}>
+            <ActionReaction
+              reaction={correct ? "success" : "retry"}
+              turn={turn}
+            >
+              {question.explanation}
+            </ActionReaction>
             {!correct && (
               <button
                 type="button"
