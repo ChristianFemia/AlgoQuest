@@ -4839,3 +4839,393 @@ body:has(.stack-flow) .site-footer {
     padding-top: 10px;
   }
 }
+
+/* Full-width colour chapters, scoped to the homepage. No scroll-position JS. */
+.quest-home .home-band {
+  position: relative;
+  isolation: isolate;
+}
+.quest-home .home-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--band-colour);
+  box-shadow: 0 0 0 100vmax var(--band-colour);
+  clip-path: inset(0 -100vmax);
+  pointer-events: none;
+}
+.quest-home .home-workshop {
+  --band-colour: #302344;
+  color: #f5efff;
+  margin-top: 28px;
+  padding: 80px 0;
+}
+.home-workshop > div > .eyebrow {
+  color: #d3b6ff;
+}
+.quest-home .home-workshop h2 span {
+  color: #d5ff91;
+}
+.quest-home .home-workshop > div:first-child > p {
+  color: #dfd1ee;
+}
+.home-workshop .hero-secondary {
+  color: #eddbff;
+  border-color: #bba2d6;
+}
+.home-workshop .hero-secondary:hover {
+  color: #d5ff91;
+}
+.home-workshop .hero-lab {
+  border-color: #9e80bd;
+  box-shadow: 8px 9px 0 #21172f;
+}
+.home-workshop .lab-sticker {
+  box-shadow: 3px 4px 0 #1c1428;
+}
+.home-workshop a:focus-visible,
+.home-finale a:focus-visible {
+  outline-color: #d5ff91;
+}
+.quest-home .home-catalogue {
+  --band-colour: #e9e2f3;
+  padding: 75px 0 85px;
+}
+.home-catalogue .section-heading {
+  margin-bottom: 35px;
+}
+.home-catalogue .catalogue-note {
+  color: #61516f;
+}
+.home-catalogue .module-card {
+  box-shadow: 5px 6px 0 #d6c9e6;
+}
+.quest-home .home-finale {
+  --band-colour: #1d263d;
+  padding: 65px 0 55px;
+  color: #f5efff;
+}
+.home-finale .boss-teaser {
+  margin: 0;
+  border-color: #70658b;
+  background: radial-gradient(ellipse at top left, #394261, #252c43);
+  box-shadow: 6px 7px 0 #111b2f;
+}
+.home-finale .boss-teaser p {
+  color: #d1d8ed;
+}
+.home-finale .quest-signoff {
+  margin: 35px 0 0;
+  background: #27334d;
+  border-color: #4d5c7a;
+}
+.home-finale .quest-signoff h2 {
+  color: #f5efff;
+}
+.home-finale .quest-signoff p {
+  color: #d1d8ed;
+}
+.home-finale .quest-signoff .button {
+  background: #d5ff91;
+  color: #29253b;
+  border-color: #96b866;
+}
+@media (max-width: 700px) {
+  .quest-home .home-workshop {
+    padding: 45px 0;
+    margin-top: 10px;
+  }
+  .quest-home .home-catalogue {
+    padding: 45px 0;
+  }
+  .quest-home .home-finale {
+    padding: 40px 0;
+  }
+  .home-workshop .hero-lab {
+    box-shadow: 4px 5px 0 #21172f;
+  }
+  .home-catalogue .section-heading {
+    margin-bottom: 25px;
+  }
+}
+.home-workshop .hero-lab {
+  animation: none;
+  transform: none;
+}
+.quest-demo .lab-title h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .quest-demo .lab-title h2 {
+    font-size: 23px;
+  }
+}
+
+/* A brighter middle ground: lavender, periwinkle, mint, and warm peach. */
+body:has(.quest-home) {
+  background: #e3daef;
+  background-image: radial-gradient(#aa94c344 0.8px, transparent 0.8px);
+  color: #332d43;
+}
+body:has(.quest-home) .site-header {
+  background: #e3daeff5;
+  border-color: #b7a7ca;
+}
+body:has(.quest-home) .brand,
+body:has(.quest-home) .site-header nav a,
+body:has(.quest-home) .site-footer {
+  color: #443653;
+}
+body:has(.quest-home) .site-footer strong {
+  color: #6a4482;
+}
+body:has(.quest-home) .motion-toggle {
+  background: #eee5f6;
+  border-color: #baa6cf;
+  color: #50405f;
+}
+.quest-home .quest-launch h1 span {
+  color: #8056a9;
+}
+.quest-home .quest-launch-copy > p,
+.quest-home .hero-note {
+  color: #5c4d6e;
+}
+.quest-home .hero-badge {
+  background: #d5c3e8;
+  border-color: #ae91c9;
+  color: #4a345e;
+}
+.quest-home .hero-badge > span {
+  color: #8056a9;
+}
+.quest-home .hero-secondary {
+  color: #63417d;
+}
+.quest-home .button {
+  background: #b79bd8;
+  color: #31233f;
+  border-color: #9576ba;
+  box-shadow: 4px 5px 0 #705786;
+}
+.quest-home .button:hover {
+  background: #cdb3e9;
+}
+.quest-home .quest-launch-scene {
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    #9780ad,
+    #73628d 65%,
+    #695d80
+  );
+  border-color: #b8a0cd;
+  box-shadow: 7px 8px 0 #bca8d1;
+}
+.quest-home .launch-scene-top > span:first-child,
+.quest-home .launch-brief .eyebrow,
+.quest-home .launch-orbit span {
+  color: #e0efba;
+}
+.quest-home .launch-scene-top i {
+  background: #d7e9aa;
+  box-shadow: 0 0 12px #d7e9aa66;
+}
+.quest-home .launch-cargo span:nth-child(2),
+.quest-home .launch-brief a {
+  background: #d7e9aa;
+}
+.quest-home .launch-brief p {
+  color: #f3eafa;
+}
+.quest-home .progress-overview {
+  background: linear-gradient(120deg, #eee0f5, #f4e5db);
+  border-color: #b9a0cb;
+  color: #44324f;
+  box-shadow: 5px 6px 0 #c4afd6;
+}
+.quest-home .progress-overview p,
+.quest-home .progress-overview .eyebrow,
+.quest-home .progress-more {
+  color: #655071;
+}
+.quest-home .progress-ring {
+  background: conic-gradient(#9973bf var(--progress), #d6c3e4 0);
+}
+.quest-home .progress-ring::before {
+  background: #f0e4f5;
+}
+.quest-home .progress-ring strong {
+  color: #6e458e;
+}
+.quest-home .progress-ring small {
+  color: #6b5678;
+}
+.quest-home .quest-loop > div {
+  background: #eddef3;
+  border-color: #c0a7d2;
+}
+.quest-home .quest-loop > div > span {
+  background: #d5bee8;
+  border-color: #b299c8;
+  color: #65427e;
+}
+.quest-home .quest-loop p {
+  color: #655271;
+}
+.quest-home .home-workshop {
+  --band-colour: #b4b5d5;
+  color: #35354f;
+}
+.home-workshop > div > .eyebrow {
+  color: #51446c;
+}
+.quest-home .home-workshop h2 span {
+  color: #624885;
+}
+.quest-home .home-workshop > div:first-child > p {
+  color: #45435f;
+}
+.home-workshop .hero-secondary {
+  color: #584074;
+}
+.home-workshop .hero-secondary:hover {
+  color: #3d285c;
+}
+.quest-home .home-workshop .hero-lab {
+  background: #53536e;
+  border-color: #9f8cb9;
+  box-shadow: 7px 8px 0 #8d8dad;
+}
+.home-workshop .lab-label {
+  color: #deedbb;
+}
+.home-workshop .lab-subtitle,
+.home-workshop .lab-top {
+  color: #ece4f4;
+}
+.home-workshop .lab-bar {
+  background: #bca0d9;
+  border-color: #d3bbed;
+  color: #352341;
+}
+.home-workshop .lab-prefix .lab-bar {
+  background: #d7e9aa;
+  border-color: #b5cd86;
+}
+.home-workshop .lab-active .lab-bar {
+  background: #edb8d0;
+  border-color: #f6d0e2;
+}
+.home-workshop .lab-controls button {
+  background: #76658d;
+  border-color: #bca6cf;
+  color: #fbf5ff;
+}
+.home-workshop .lab-controls .lab-play,
+.home-workshop .lab-progress > span {
+  background: #d7e9aa;
+  color: #344225;
+}
+.home-workshop .lab-key strong {
+  background: #f0bfd6;
+  color: #58334b;
+}
+.home-workshop .lab-sticker {
+  background: #f2c1bd;
+  color: #583943;
+  box-shadow: 3px 4px 0 #8583a1;
+}
+.quest-home .home-catalogue {
+  --band-colour: #ccded9;
+  color: #324846;
+}
+.home-catalogue .section-heading h2 span {
+  color: #547c72;
+}
+.home-catalogue .catalogue-note {
+  color: #4a6661;
+}
+.home-catalogue .module-card {
+  background: #e9f0e9;
+  border-color: #a2bbb1;
+  box-shadow: 5px 6px 0 #a9c2b8;
+  color: #344541;
+}
+.home-catalogue .module-card:hover {
+  border-color: #788f87;
+  box-shadow: 7px 9px 0 #9bb6ab;
+}
+.home-catalogue .module-card p,
+.home-catalogue .module-time,
+.home-catalogue .module-card .eyebrow,
+.home-catalogue .card-bottom {
+  color: #4e6660;
+}
+.home-catalogue .card-bottom {
+  border-color: #bbcdc4;
+}
+.home-catalogue .module-cta {
+  color: #74518f;
+}
+.home-catalogue .module-symbol {
+  filter: saturate(0.8);
+}
+.home-catalogue .module-features span {
+  background: #d3e2d6;
+  color: #425e48;
+}
+.home-catalogue .saved-badge {
+  background: #d9e4dc;
+  border-color: #b1c4b6;
+  color: #4a6151;
+}
+.home-catalogue .saved-badge.is-complete {
+  background: #d8e8c8;
+  color: #3e6031;
+  border-color: #aac38e;
+}
+.quest-home .home-finale {
+  --band-colour: #c2b0d4;
+}
+.home-finale .boss-teaser {
+  background: linear-gradient(125deg, #877197, #706282);
+  border-color: #bca4d0;
+  box-shadow: 6px 7px 0 #a48db9;
+}
+.home-finale .boss-teaser .eyebrow,
+.home-finale .boss-teaser-icon {
+  color: #e4edc8;
+}
+.home-finale .boss-teaser p {
+  color: #f1e7f8;
+}
+.home-finale .boss-teaser .button,
+.home-finale .quest-signoff .button {
+  background: #dceab8;
+  color: #3b462d;
+  border-color: #b7ca8e;
+}
+.home-finale .quest-signoff {
+  background: #e8d6e6;
+  border-color: #b798c3;
+}
+.home-finale .quest-signoff h2 {
+  color: #553f65;
+}
+.home-finale .quest-signoff p {
+  color: #6a5275;
+}
+.quest-home a:focus-visible,
+.quest-home button:focus-visible,
+body:has(.quest-home) .site-header a:focus-visible,
+body:has(.quest-home) .site-header button:focus-visible {
+  outline-color: #744b96;
+}
+.home-workshop .hero-lab button:focus-visible,
+.home-finale .boss-teaser a:focus-visible {
+  outline-color: #f3e5ff;
+}

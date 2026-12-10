@@ -94,7 +94,7 @@ export default function Home() {
       </section>
       <section
         id="try-a-move"
-        className="quest-demo"
+        className="quest-demo home-band home-workshop"
         aria-labelledby="demo-title"
       >
         <div>
@@ -114,7 +114,7 @@ export default function Home() {
         </div>
         <HeroLab />
       </section>
-      <section className="catalogue-section">
+      <section className="catalogue-section home-band home-catalogue">
         <div className="section-heading">
           <div>
             <div className="eyebrow">PICK YOUR NEXT DISCOVERY</div>
@@ -132,17 +132,19 @@ export default function Home() {
         </div>
         <ModuleCatalogue />
       </section>
-      <BossTeaser />
-      <section className="quest-signoff">
-        <Pip mood="encourage" />
-        <div>
-          <h2>Wrong turns welcome.</h2>
-          <p>No lost lives. No rush. Every retry is another clue.</p>
-        </div>
-        <Link href="/learn" className="button">
-          Let’s figure it out
-        </Link>
-      </section>
+      <div className="home-band home-finale">
+        <BossTeaser />
+        <section className="quest-signoff">
+          <Pip mood="encourage" />
+          <div>
+            <h2>Wrong turns welcome.</h2>
+            <p>No lost lives. No rush. Every retry is another clue.</p>
+          </div>
+          <Link href="/learn" className="button">
+            Let’s figure it out
+          </Link>
+        </section>
+      </div>
     </main>
   );
 }
