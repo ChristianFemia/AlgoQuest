@@ -1,3 +1,4 @@
+import { BossTeaser } from "@/components/boss/boss-teaser";
 import Link from "next/link";
 import { ModuleCatalogue } from "@/components/lessons/module-catalogue";
 import { HeroLab } from "@/components/playground/hero-lab";
@@ -131,6 +132,7 @@ export default function Home() {
         </div>
         <ModuleCatalogue />
       </section>
+      <BossTeaser />
       <section className="quest-signoff">
         <Pip mood="encourage" />
         <div>

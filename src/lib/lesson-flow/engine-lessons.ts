@@ -80,5 +80,5 @@ export const nextLessons: Record<EngineKind, { href: string; label: string }> =
       href: "/learn/data-structures/hash-tables",
       label: "Try Hash Tables next",
     },
-    "hash-table": { href: "/learn", label: "Explore another lesson" },
+    "hash-table": { href: "/boss", label: "Take on the final boss" },
   };

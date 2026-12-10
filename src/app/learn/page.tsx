@@ -1,3 +1,4 @@
+import { BossTeaser } from "@/components/boss/boss-teaser";
 import { ProgressOverview } from "@/components/progress/progress-view";
 import { progressLessons } from "@/content/progress-specs";
 import type { Metadata } from "next";
@@ -22,6 +23,7 @@ export default function Learn() {
       </div>
       <ProgressOverview compact lessons={progressLessons} />
       <ModuleCatalogue headingLevel={2} />
+      <BossTeaser />
       <section className="next-step">
         <h2>New to algorithms?</h2>
         <p>

@@ -40,6 +40,7 @@ npm start
 - Binary Search and Merge Sort lessons with immutable playback traces, custom inputs, original prediction exercises, six-question quizzes, and explicit complexity assumptions.
 - Linear Search with first-match traces on unsorted input, comparison counts, two prediction challenges, and six quiz questions.
 - Hash Tables with linear probing/chaining, capacity experiments, load factor, build/lookup traces, two prediction challenges, and six quiz questions. No deletion or resizing.
+- Final boss at `/boss`: a 20-move mission connecting insertion sort, binary search, and FIFO dispatch, with hints, retries, saved checkpoints, and a Glitch Breaker badge.
 - Pure insertion-sort generator with frozen event snapshots and unit tests.
 - CI workflow for lint, type checking, tests, and build (runs after an approved push).
 
@@ -61,7 +62,7 @@ The first engine accepts up to 32 safe integers and emits start/select/compare/s
 
 Insertion sort takes O(n) best-case and O(n²) average/worst-case time. Its underlying in-place procedure uses O(1) auxiliary space. This educational generator copies input and stores complete array snapshots: O(n²) best-case and O(n³) worst-case time and retained space, because each event copies O(n) values. Input is capped at 32, bounding traces to 1,056 events. These costs must be distinguished in the portfolio.
 
-No accounts, database, analytics, external fonts, or paid APIs. Progress is stored locally using `algoquest.progress.v1`; it does not sync across devices or origins. No personal information or selected answer options are stored. Each lesson additionally stores its screen index, unlocked checkpoint, and correct-question flags (seven for Stacks, nine for Insertion Sort, eight for the others). Insertion Sort stores assisted-case flags and points to preserve its hint/retry scoring. No original lecture material is published; `lesson-sources/` is ignored. Source filenames/page references belong in internal authoring notes; public lesson exports should omit private provenance details.
+No accounts, database, analytics, external fonts, or paid APIs. Progress is stored locally using `algoquest.progress.v1`; it does not sync across devices or origins. The boss uses a separate `algoquest.boss.v1` key for its current move, completion flag, and earned badge; its confirmed restart preserves the badge. The lesson-progress dashboard reset only clears lesson progress. No personal information or selected answer options are stored. Each lesson additionally stores its screen index, unlocked checkpoint, and correct-question flags (seven for Stacks, nine for Insertion Sort, eight for the others). Insertion Sort stores assisted-case flags and points to preserve its hint/retry scoring. No original lecture material is published; `lesson-sources/` is ignored. Source filenames/page references belong in internal authoring notes; public lesson exports should omit private provenance details.
 
 ## Next milestone
 
