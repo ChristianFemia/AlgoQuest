@@ -5,10 +5,12 @@ export function FlowQuestion({
   question,
   onCorrect,
   mastered,
+  onAttempt,
 }: {
   question: QuizQuestion;
   onCorrect: () => void;
   mastered: boolean;
+  onAttempt?: (correct: boolean) => void;
 }) {
   const [choice, setChoice] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
@@ -21,6 +23,7 @@ export function FlowQuestion({
           e.preventDefault();
           if (choice === null) return;
           setChecked(true);
+          onAttempt?.(correct);
           if (correct) onCorrect();
         }}
       >

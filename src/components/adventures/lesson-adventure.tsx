@@ -42,7 +42,13 @@ function Tokens({
     </div>
   );
 }
-function Board({ frame, kind }: { frame: Frame; kind: AdventureKind }) {
+export function AdventureBoard({
+  frame,
+  kind,
+}: {
+  frame: Frame;
+  kind: AdventureKind;
+}) {
   if (kind === "hash-table") {
     const buckets = Array.from({ length: 5 }, (_, i) => ({
       label: `bucket ${i}`,
@@ -306,7 +312,7 @@ export function LessonAdventure({ kind }: { kind: AdventureKind }) {
             id="mission-board"
             key={state.chapter}
           >
-            <Board frame={frame} kind={kind} />
+            <AdventureBoard frame={frame} kind={kind} />
           </div>
           <a className="mission-data-link" href="#mission-controls">
             Back to actions

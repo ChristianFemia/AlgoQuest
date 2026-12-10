@@ -9,6 +9,8 @@ import {
   freshCheckpoint,
   moveCheckpoint,
   markCorrect,
+  markAssisted,
+  activityScore,
   flowScreen,
   flowLast,
   type FlowCheckpoint,
@@ -34,6 +36,7 @@ export function LessonSession({
     cp: FlowCheckpoint;
     onReady: () => void;
     onCorrect: (index: number) => void;
+    onAssisted: (index: number) => void;
   }) => ReactNode;
   notes: ReactNode;
   sandbox: ReactNode;
@@ -70,17 +73,11 @@ export function LessonSession({
     const next = markCorrect(cp, index);
     store.checkpoint(SLUG, next);
     const isChallenge = index < challengeCount;
-    const score = (
-      isChallenge
-        ? next.correct.slice(0, challengeCount)
-        : next.correct.slice(challengeCount)
-    ).filter(Boolean).length;
-    const total = isChallenge ? challengeCount : quizCount;
-    store.result(SLUG, isChallenge ? challengeId : "quiz", {
-      best: score,
-      total,
-      complete: score === total,
-    });
+    store.result(
+      SLUG,
+      isChallenge ? challengeId : "quiz",
+      activityScore(next, challengeCount, quizCount, index),
+    );
   }
   if (status === "loading")
     return (
@@ -151,6 +148,8 @@ export function LessonSession({
                   unlocked: Math.max(cp.unlocked, Math.min(last, cp.step + 1)),
                 }),
               onCorrect: correct,
+              onAssisted: (index) =>
+                store.checkpoint(SLUG, markAssisted(cp, index)),
             })}
           </div>
         ) : (

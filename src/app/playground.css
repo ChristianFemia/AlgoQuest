@@ -3807,3 +3807,190 @@ body:has(.stack-flow) .site-footer {
     display: none;
   }
 }
+/* Engine-driven step flows for the rest of the curriculum. */
+.flow-engine-board {
+  min-width: 0;
+  width: 100%;
+  padding: 18px;
+  border: 2px solid #b09acb;
+  border-radius: 22px;
+  color: #f7f1ff;
+  background: linear-gradient(140deg, #352c50, #303d51);
+}
+.flow-engine-board > .eyebrow {
+  font-size: 12px;
+  color: #dfcef6;
+  display: block;
+  line-height: 1.5;
+}
+.flow-engine-stats {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 12px 0 16px;
+}
+.flow-engine-stats span {
+  padding: 5px 7px;
+  border: 1px solid #817092;
+  border-radius: 8px;
+  background: #19162b66;
+}
+.flow-engine-board .adventure-token {
+  min-width: 45px;
+  padding: 8px 6px;
+  gap: 5px;
+}
+.flow-engine-board .adventure-token strong {
+  font-size: 20px;
+}
+.flow-engine-board .adventure-token small {
+  font-size: 10px;
+}
+.flow-engine-board .adventure-tokens {
+  gap: 7px;
+}
+.flow-engine-board .adventure-runs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+}
+.flow-engine-board .adventure-runs section {
+  padding: 8px 5px;
+  margin: 0;
+}
+.flow-engine-board .adventure-runs h4 {
+  font-size: 11px;
+  line-height: 1.5;
+  min-height: 32px;
+}
+.flow-engine-board .adventure-runs .adventure-token {
+  min-width: 0;
+  padding: 5px;
+}
+.flow-engine-board .adventure-hash {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.flow-engine-board .adventure-bucket {
+  padding: 8px;
+  min-width: 0;
+}
+.flow-engine-board .adventure-bucket h4 {
+  font-size: 12px;
+}
+.flow-engine-board .adventure-bucket .adventure-token {
+  min-width: 30px;
+  padding: 6px;
+}
+.stack-flow .flow-engine-event {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.flow-engine-tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.flow-engine-tools button,
+.flow-hint-button {
+  font-size: 12px;
+  min-height: 36px;
+  padding: 8px 12px;
+  background: #eee6f8;
+}
+.stack-flow .flow-hint {
+  font-size: 14px;
+  padding: 12px;
+  border-left: 3px solid #9168c4;
+  background: #eee5fa;
+  line-height: 1.6;
+}
+.flow-engine-experiment .flow-operation-buttons button {
+  font-size: 13px;
+  padding: 10px 12px;
+}
+.flow-case-data {
+  background: #eee5fa;
+  border: 1px solid #c6b5de;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 10px 0;
+}
+.flow-case-data > div {
+  display: flex;
+  gap: 10px;
+}
+.flow-case-data span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 65px;
+  text-align: center;
+}
+.flow-case-data strong {
+  font-size: 19px;
+}
+.flow-case-data small {
+  font-size: 11px;
+}
+.stack-flow .flow-case-data p {
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+.flow-detective .flow-choice {
+  padding: 9px 12px;
+  font-size: 15px;
+}
+.flow-detective .flow-feedback p {
+  font-size: 14px;
+}
+.flow-detective .flow-small {
+  font-size: 12px;
+  margin: 8px 0;
+}
+.flow-engine-experiment .flow-mini-pip .pip {
+  width: 65px;
+}
+@media (max-width: 780px) {
+  .flow-engine-board {
+    order: -1;
+    padding: 12px;
+  }
+  .flow-engine-stats {
+    font-size: 10px;
+    margin: 8px 0;
+    gap: 5px;
+  }
+  .flow-engine-board .adventure-token {
+    padding: 6px;
+    min-width: 39px;
+  }
+  .flow-engine-board .adventure-token strong {
+    font-size: 17px;
+  }
+  .flow-engine-board .adventure-held {
+    margin-top: 9px;
+    font-size: 13px;
+  }
+  .flow-engine-board .adventure-held strong {
+    padding: 6px 12px;
+  }
+  .flow-engine-board .adventure-ring {
+    padding: 12px;
+  }
+  .flow-engine-board .adventure-ring .adventure-tokens {
+    gap: 10px;
+  }
+  .flow-engine-experiment {
+    gap: 14px;
+  }
+  .stack-flow .flow-engine-event {
+    font-size: 15px;
+  }
+  .flow-case-data span {
+    min-width: 55px;
+  }
+}

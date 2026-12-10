@@ -1,3 +1,4 @@
+import { flowKinds } from "./flow-meta";
 // Server-side summary only: clients receive these small records, not lecture metadata.
 import { lessons } from "./lessons";
 import type { ProgressSpec } from "../lib/progress/model";
@@ -16,11 +17,8 @@ export const progressLessons = lessons
   .map((l) => ({
     slug: l.slug,
     title: l.title,
-    checkpoint: l.visualizer === "stack" || l.visualizer === "queue",
-    checkpointKind:
-      l.visualizer === "queue"
-        ? ("queue-flow-v1" as const)
-        : ("stack-flow-v1" as const),
+    checkpoint: !!l.visualizer,
+    checkpointKind: l.visualizer ? flowKinds[l.visualizer] : undefined,
     activities: [
       { id: "quiz", total: l.quizzes.length },
       ...l.challenges.map((c) => ({
