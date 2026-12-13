@@ -1,0 +1,297 @@
+/* Shared polish: preserve topic colours, make surfaces and controls consistent. */
+:root {
+  --aq-focus: #765094;
+  --aq-plum: #6d4b8c;
+  --aq-border: #bca6d1;
+  --aq-shadow: #c8b6da;
+  --aq-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--aq-focus);
+  outline-offset: 4px;
+}
+:where(
+  code,
+  pre,
+  .pseudocode-panel,
+  .value-cell,
+  .lab-bar,
+  .adventure-token,
+  .boss-data,
+  .trace-metrics,
+  .trace-topline
+) {
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+code,
+pre,
+.pseudocode-panel {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-weight: 500;
+}
+:where(
+  .mission-hub,
+  .flow-top,
+  .flow-footer,
+  .flow-reference,
+  .hub-mission-copy,
+  .hub-stop > a > div,
+  .hub-try-content > div
+) {
+  min-width: 0;
+}
+:where(
+  .flow-reference,
+  .hub-stop h3,
+  .hub-stop p,
+  .hub-status,
+  .hub-scene-label
+) {
+  overflow-wrap: anywhere;
+}
+.button,
+.flow-navigation button,
+.flow-tabs button,
+.hub-progress-link,
+.hub-primary,
+.flow-continue {
+  white-space: nowrap;
+}
+button,
+.button,
+summary {
+  transition-timing-function: var(--aq-ease);
+}
+.flow-operation-buttons {
+  align-items: stretch;
+}
+.flow-operation-buttons button {
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.flow-choice:has(input:checked) {
+  border-color: #9466bb;
+  background: #e4d2f4;
+  box-shadow: inset 4px 0 0 #9466bb;
+}
+.flow-choice.choice-right {
+  border-color: #779954;
+  background: #e3efcf;
+  box-shadow: inset 4px 0 0 #779954;
+}
+.flow-choice.choice-retry {
+  border-color: #b89350;
+  background: #fff0d2;
+  box-shadow: inset 4px 0 0 #b89350;
+}
+.hub-heading,
+.hub-launch,
+.hub-saved,
+.hub-path-heading,
+.hub-route,
+.hub-boss,
+.hub-try {
+  width: 100%;
+}
+.hub-heading h1 {
+  margin-bottom: 18px;
+}
+.hub-heading .hub-progress-link {
+  align-self: center;
+}
+.hub-status,
+.hub-stop-status,
+.hub-path-heading .eyebrow,
+.hub-heading .eyebrow {
+  letter-spacing: 0.65px;
+  font-weight: 800;
+}
+.hub-stop-status {
+  color: #796287;
+}
+.hub-stop-current .hub-stop-status {
+  color: #653c80;
+}
+.hub-stop > a {
+  gap: 13px;
+  border-color: #c5b3d8;
+  border-bottom-color: #b6a0ca;
+}
+.hub-stop-current > a {
+  border-color: #a47dc3;
+  border-bottom-color: #8864a5;
+}
+.hub-stop-current .hub-stop-arrow {
+  color: #70408d;
+  background: #d1b6e8;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.hub-launch {
+  box-shadow: 4px 6px 0 var(--aq-shadow);
+}
+.hub-scene {
+  background: linear-gradient(
+    145deg,
+    #9b85b0 0%,
+    #8c779f 32%,
+    #7b698e 68%,
+    #706183 100%
+  );
+}
+.hub-partner {
+  animation: partner-arrive 0.35s var(--aq-ease) both;
+}
+.hub-partner blockquote {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #f4eafa;
+  max-width: 175px;
+  margin: 0;
+  padding-inline-start: 0.45em;
+  text-indent: -0.45em;
+}
+.hub-scene-board .adventure-token {
+  box-shadow: 0 3px 0 #30273f;
+}
+.hub-scene-board .adventure-token small {
+  font-size: 12px;
+  font-weight: 600;
+}
+.hub-scene-board .adventure-bucket h4 {
+  font-size: 12px;
+  font-weight: 700;
+}
+.hub-scene-board .adventure-bucket .adventure-token {
+  padding: 7px 4px;
+}
+.hub-try summary {
+  min-height: 64px;
+}
+.hub-try-content .hero-lab {
+  min-width: 0;
+}
+.hub-boss {
+  background: linear-gradient(
+    115deg,
+    #8b77a0 0%,
+    #806d94 35%,
+    #746387 70%,
+    #6b5d80 100%
+  );
+  box-shadow: 4px 5px 0 #c6b3d7;
+}
+.stack-flow .flow-small,
+.flow-top-title span,
+.flow-tabs button,
+.flow-saving,
+.flow-restart,
+.flow-engine-tools button {
+  font-size: 13px;
+}
+.flow-engine-stats span,
+.flow-dispatch-stats span,
+.flow-inventory li small,
+.boss-board-header .eyebrow,
+.boss-data small,
+.boss-flow .boss-board-stats,
+.boss-power > span {
+  font-size: 12px;
+  font-weight: 600;
+}
+.flow-viewport {
+  overflow-x: hidden;
+}
+.flow-reference pre,
+.flow-reference .pseudocode-panel {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.flow-reference pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@keyframes partner-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 650px) {
+  .hub-status {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .hub-scene-label {
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .hub-partner blockquote {
+    font-size: 13px;
+  }
+  .hub-scene-board > .eyebrow {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .hub-stop p {
+    line-height: 1.5;
+  }
+  .hub-stop p > span {
+    white-space: nowrap;
+  }
+  .hub-stop-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .hub-stop > a {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .hub-try summary {
+    gap: 10px;
+  }
+  .hub-boss .eyebrow {
+    line-height: 1.5;
+  }
+  .flow-saving {
+    max-width: 46%;
+    line-height: 1.5;
+  }
+  .flow-footer {
+    gap: 10px;
+  }
+  .flow-navigation {
+    gap: 8px;
+  }
+  .flow-tabs button {
+    padding-inline: 10px;
+  }
+  .boss-help-link {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .hub-primary {
+    font-size: 13px;
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .hub-primary > span {
+    flex-shrink: 0;
+  }
+}
+.flow-reference .pseudocode-panel li {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.flow-continue {
+  box-shadow: 4px 5px 0 #70558b;
+}

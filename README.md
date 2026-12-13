@@ -30,6 +30,7 @@ npm start
 ## Current checkpoint
 
 - Responsive mission hub with Pip, a saved-progress Continue action, current mission board preview, eight-step mission path, final boss destination, and an optional sorting demo. Shared navigation/footer and About page.
+- Branded Open Graph/Twitter previews, lesson-specific share titles, visible keyboard focus, readable mission labels, and narrow-screen controls.
 - Shared visual action feedback across all lessons: Pip reactions, success/retry board outlines, experiment celebrations, and quiz explanations. Motion controls and reduced-motion preferences disable the effects.
 - Clear upcoming labels; draft lessons are not linked as working activities.
 - Validated lesson registry with eight available lessons, each with a three-chapter Pip adventure.

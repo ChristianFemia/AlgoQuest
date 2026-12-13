@@ -93,11 +93,11 @@ export function MissionHub({ missions }: { missions: readonly HubMission[] }) {
           </div>
           <div className="hub-partner">
             <Pip mood={completed === missions.length ? "cheer" : "curious"} />
-            <p>
+            <blockquote>
               {current
                 ? "“Let’s figure it out together.”"
                 : "“Time to put it all together.”"}
-            </p>
+            </blockquote>
           </div>
           <div className="hub-scene-board">
             {loading ? (

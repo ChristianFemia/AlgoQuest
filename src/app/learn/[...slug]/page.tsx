@@ -18,6 +18,30 @@ export async function generateMetadata({
   return {
     title: lesson?.title ?? "Lesson not found",
     description: lesson?.summary,
+    ...(lesson
+      ? {
+          openGraph: {
+            title: `${lesson.title} | AlgoQuest`,
+            description: lesson.summary,
+            siteName: "AlgoQuest",
+            type: "website",
+            images: [
+              {
+                url: "/opengraph-image",
+                width: 1200,
+                height: 630,
+                alt: "AlgoQuest algorithm adventures with Pip",
+              },
+            ],
+          },
+          twitter: {
+            card: "summary_large_image",
+            title: `${lesson.title} | AlgoQuest`,
+            description: lesson.summary,
+            images: ["/twitter-image"],
+          },
+        }
+      : {}),
   };
 }
 export default async function LessonPage({

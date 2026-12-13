@@ -28,7 +28,7 @@ body:has(.mission-hub) .site-header {
   line-height: 1.2;
 }
 .hub-heading .eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   color: #79618f;
   letter-spacing: 1.7px;
 }
@@ -54,7 +54,7 @@ body:has(.mission-hub) .site-header {
 }
 .hub-status {
   display: inline-block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1px;
   padding: 7px 11px;
@@ -115,7 +115,7 @@ body:has(.mission-hub) .site-header {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1px;
   color: #e1ebc7;
@@ -149,7 +149,7 @@ body:has(.mission-hub) .site-header {
 }
 .hub-scene-board > .eyebrow {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   color: #e5d8ee;
   letter-spacing: 1px;
   margin-bottom: 15px;
@@ -167,7 +167,7 @@ body:has(.mission-hub) .site-header {
   font-size: 21px;
 }
 .hub-scene-board .adventure-token small {
-  font-size: 9px;
+  font-size: 12px;
 }
 .hub-scene-board .adventure-runs {
   display: none;
@@ -179,7 +179,7 @@ body:has(.mission-hub) .site-header {
   padding: 6px;
 }
 .hub-scene-board .adventure-bucket h4 {
-  font-size: 9px;
+  font-size: 12px;
 }
 .hub-scene-board .adventure-bucket .adventure-token {
   min-width: 0;
@@ -200,7 +200,7 @@ body:has(.mission-hub) .site-header {
 }
 .hub-gear span {
   margin-left: auto;
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 .hub-boss-systems {
@@ -213,7 +213,7 @@ body:has(.mission-hub) .site-header {
   color: #674b7f;
   border-radius: 12px;
   padding: 12px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .hub-boss-systems strong {
   display: block;
@@ -267,7 +267,7 @@ body:has(.mission-hub) .site-header {
   align-items: end;
 }
 .hub-path-heading .eyebrow {
-  font-size: 9px;
+  font-size: 12px;
   color: #80658f;
   letter-spacing: 1px;
 }
@@ -313,7 +313,7 @@ body:has(.mission-hub) .site-header {
   background: #f8f1ff;
 }
 .hub-stop-number {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   color: #947ba4;
   min-width: 17px;
@@ -336,7 +336,7 @@ body:has(.mission-hub) .site-header {
   height: 100%;
 }
 .hub-stop-status {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.4px;
   color: #947aa3;
@@ -348,7 +348,7 @@ body:has(.mission-hub) .site-header {
   line-height: 1.2;
 }
 .hub-stop p {
-  font-size: 11px;
+  font-size: 12px;
   color: #7d688a;
   margin: 0;
 }
@@ -407,7 +407,7 @@ body:has(.mission-hub) .site-header {
   transform: rotate(-7deg);
 }
 .hub-boss .eyebrow {
-  font-size: 9px;
+  font-size: 12px;
   color: #e1edc7;
   letter-spacing: 1px;
 }
@@ -530,7 +530,7 @@ body:has(.mission-hub) .site-header {
     align-items: flex-start;
   }
   .hub-progress-link {
-    font-size: 11px;
+    font-size: 12px;
     margin-top: 7px;
   }
   .hub-launch {
@@ -558,7 +558,7 @@ body:has(.mission-hub) .site-header {
     width: 66px;
   }
   .hub-partner p {
-    font-size: 11px;
+    font-size: 12px;
     max-width: 180px;
   }
   .hub-scene-board {
@@ -566,7 +566,7 @@ body:has(.mission-hub) .site-header {
     min-height: 100px;
   }
   .hub-scene-board > .eyebrow {
-    font-size: 8px;
+    font-size: 12px;
     margin-bottom: 10px;
   }
   .hub-saved {
@@ -578,7 +578,7 @@ body:has(.mission-hub) .site-header {
     flex-basis: 100%;
   }
   .hub-saved span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .hub-path-heading {
     display: block;

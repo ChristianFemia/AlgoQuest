@@ -4,8 +4,12 @@ export function Pip({
   mood?: "curious" | "thinking" | "cheer" | "encourage";
 }) {
   return (
-    <div className={`pip pip-${mood}`} aria-hidden="true">
-      <svg viewBox="0 0 180 190" fill="none">
+    <div
+      className={`pip pip-${mood}`}
+      aria-hidden="true"
+      style={{ display: "flex" }}
+    >
+      <svg width="180" height="190" viewBox="0 0 180 190" fill="none">
         <ellipse
           className="pip-shadow"
           cx="90"
