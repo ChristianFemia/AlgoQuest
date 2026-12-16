@@ -1,26 +1,18 @@
-# Visual direction
+# Visual design
 
-Implemented November 18, 2026 for the requested 13–17 audience: a playful algorithm lab with violet/lime styling, topic-specific icons and colors, tactile controls, expressive cards, and an interactive homepage sorting demo.
+AlgoQuest uses a balanced pastel palette, tactile controls, topic-specific glyphs, and Pip, an original SVG companion. The audience is beginners ages 13–17. The homepage is a mission hub; lessons use the same panel, board, and control language.
 
-- Stack and queue items animate into their actual positions; merge buffers animate keyed values entering the output.
-- Active algorithm states receive brief emphasis. Correct quiz answers and completed challenges receive finite star celebrations and real checked-answer progress.
-- A header motion toggle works across navigation for this visit. CSS and layout animation code respect the operating system reduced-motion preference.
-- Existing lesson content, algorithms, keyboard controls, and session-only scores remain in place. No invented XP, streaks, or persistent achievements.
+## Implemented experience
 
-Future work may include more bespoke topic illustrations and richer circular-queue pointer transitions. Persistent progress remains a separate feature.
+- A saved-progress Start/Continue action, preview of the suggested mission, ordered path through eight lessons, and final boss destination.
+- One activity per lesson screen, with persistent Back/Continue controls and separate Notes/Sandbox views.
+- Actual engine snapshots drive stacks, queue slots, sorting gaps, merge runs, search intervals, and hash buckets. Motion highlights data changes and never substitutes for the algorithm.
+- Pip reacts to valid actions, retries, and completion. Feedback remains available as text after the finite animation ends.
+- No timers, lost lives, artificial urgency, streak pressure, or invented XP. Completion and the boss badge represent implemented activities.
+- Shared focus rings, selected-answer markers, readable labels, code numerals, tinted shadows, eased gradients, and branded social previews.
 
-## December 9 follow-up
+## Accessibility and motion
 
-Saved progress now provides real completion feedback. Viewport entrances, floating lesson glyphs, hover wiggles, active-step emphasis, the linear-scan meter, and hash-key layout motion add energy while keeping controls stationary. The header motion control and OS reduced-motion preference cover these additions. See `checkpoint-7.md`.
+Keyboard controls, semantic regions, labelled inputs, and non-colour state text accompany the visuals. A header motion toggle applies for the current visit and respects system reduced-motion preferences. CSS and layout-motion hooks cancel effects when motion is disabled. Small viewport units keep lesson navigation available; individual activities may scroll internally on short screens. Performance varies by device; no universal frame-rate guarantee is made.
 
-## Adventure direction
-
-The Stacks lesson now prototypes a narrative learning experience: The Signal Run, a three-stage gear-tube mission with Pip, an original animated SVG companion. Future topics can reuse the predict → experiment → discover structure and character states, with concept-specific scenes. Review this representative treatment before extending the whole catalogue. See `checkpoint-8.md`.
-
-## Curriculum-wide adventures
-
-The approved adventure pattern now covers every lesson. Seven new three-chapter missions use real engine frames, concept-specific boards, predictions, action choices, rewind, and hints. Mission names are surfaced in the catalogue. See `checkpoint-9.md` for coverage and verification.
-
-## One activity at a time
-
-Stacks now pilots an 18-screen lesson player with a fixed progress/navigation frame, discrete prediction/experiment/discovery and question screens, saved checkpoints, and separate notes/sandbox views. Review this complete pilot before converting the remaining lessons. See `checkpoint-10.md`.
+Current screenshots: `design-polish-preview.jpg`, `boss-mission-preview.jpg`, and `social-preview.png`. Earlier design explorations and browser evidence remain in the numbered checkpoint files.

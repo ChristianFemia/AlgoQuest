@@ -2,41 +2,55 @@
 
 ## Problem and audience
 
-Younger beginners often struggle to connect abstract descriptions to algorithm behavior. AlgoQuest will pair worked examples with deterministic traces, games, and feedback.
+AlgoQuest helps beginners ages 13–17 connect abstract algorithm descriptions to observable execution. It combines short explanations, real traces, original challenges, and feedback. The implemented curriculum comprises eight lessons and a connected final boss.
 
 ## Separation of concerns
 
-Pure algorithm → immutable event trace → player state (event index) → visualizer.
-The lesson registry supplies explanatory content and trusted component IDs; it cannot execute arbitrary browser code. Games will derive questions from the same engine to preserve consistency.
+```mermaid
+flowchart LR
+  Content[Typed lesson registry] --> Player[Guided lesson player]
+  Engine[Pure algorithm engines] --> Trace[Immutable event snapshots]
+  Trace --> Board[Visualizers and mission boards]
+  Trace --> Games[Challenges and final boss]
+  Player --> Board
+  Player --> Progress[Validated browser progress]
+  Progress --> Hub[Mission hub recommendation]
+```
 
-This separation supports the 4DS3 critical-design requirement: engine correctness can be tested independently, while UI changes cannot silently change the algorithm. Complete snapshots simplify rewind compared with reversible deltas, at the cost of memory and copy time. A future bounded/recomputed trace could reduce memory but complicate seek behavior.
+Engines are independent of React and testable with deterministic inputs. Complete snapshots make rewind and branching straightforward, at the cost of copying and retained memory. UI operation counters are educational proxies with documented definitions. They do not measure elapsed time or imply identical costs across algorithms.
 
 ## Routes and content
 
-`/`, `/learn`, `/about`, and lessons for insertion sort, stacks, queues, circular queues, binary search, and merge sort exist. `/learn/[...slug]` statically generates published lessons, preserving nested topic URLs. Draft entries are listed as upcoming and have no fake working lesson links. Only published lesson entries receive routes. Here “published” describes availability in the local app; remote deployment is a separate approval step. The typed schema includes objectives, sections, terminology, quizzes, challenges, analysis, and provenance. Registry validation checks completeness, quiz answers, safe unique slugs, and implemented component IDs before generating routes.
+The App Router serves `/`, `/learn`, `/progress`, `/about`, `/boss`, and eight nested lesson routes. `/learn/[...slug]` statically generates published lessons from the validated registry. Content includes objectives, explanations, examples, quizzes, and explicitly registered component IDs; it does not execute supplied code. Public projections pass only the content needed by the client and exclude private source provenance.
 
-## Styling and accessibility
+The homepage recommends the first unfinished visited lesson, then the first incomplete lesson. When every lesson is complete, it recommends the boss. All lessons remain open. Mission-board previews reuse engine frames, rendered from server-provided summaries; the optional sorting demo loads only when expanded.
 
-System fonts avoid network font requests. CSS handles the static illustration without a visualization library. Semantic landmarks, a skip link, visible focus, responsive layouts, non-color upcoming labels, and a reduced-motion rule are included. The static homepage illustration has a text description. Browser QA results belong in checkpoint notes; automated unit tests alone do not prove accessibility.
+## Guided lessons and free play
 
-## Data and hosting
+Every lesson presents one screen at a time: introduction, three prediction/experiment/discovery chapters, individual challenges, six quiz questions, and results. Continue is gated by activity readiness or mastery. Hints and retries do not impose timers or lost lives. Sorting Detective awards two points on the first correct try and one after help or a retry.
 
-The MVP needs no server data, authentication, tracking, or secrets. Future local progress needs versioned schema validation and SSR-safe access. Original lecture files stay in ignored local directories. Public projections of lesson content must exclude private source paths/provenance. Hosting and public source creation require owner approval.
+Notes contain explanations, pseudocode, and algorithm/trace complexity. Sandbox retains custom inputs, operation counts, and playback. The player reducer handles bounded indexing, play/pause, replay, speed changes, and reset. Its interval is cleaned up when paused, finished, or unmounted. Applying a valid new input remounts the player; invalid input preserves the current trace.
 
-## Player and exercises
+## Algorithm representations
 
-Playback uses a pure reducer for bounded indexing, play/pause, replay, reset, and speed. A client hook owns one interval and cleans it up on pause, completion, speed change, or unmount. Each applied input remounts the player, preventing stale timers and restoring index zero. Invalid input leaves the current trace intact. Text-only state changes avoid spatial motion; playback never starts without a learner action.
+- **Insertion sort:** immutable full-array events; a view projection exposes the held key and gap so temporary storage duplicates do not appear as extra logical values. A strict greater-than comparison preserves stability.
+- **Stacks:** pure push/pop/peek transitions with bounded capacity and explicit full/empty results.
+- **Queues:** one size-counted ring engine supports FIFO and circular lessons. Frozen snapshots contain slots, head, next-insertion tail, and size. Indices advance modulo capacity; no repeated array shift is needed. Core operations are O(1), while copying an immutable snapshot costs O(C). Free-play history retains at most 50 frames and discards future frames after a branch.
+- **Binary search:** inclusive bounds, shared frozen array, and probe/narrow/found/not-found events. Unsorted input is rejected. The query is O(log n); input validation and copying cost O(n).
+- **Merge sort:** half-open ranges and separate output buffers. Full-array storage changes when a merge commits. Original indices expose stable left-first tie handling. Snapshot overhead is distinguished from the underlying O(n log n) sort.
+- **Linear search:** first-match semantics on unsorted input, with an equality-comparison count. Empty and absent targets are represented explicitly.
+- **Hash tables:** integer-set operations, normalized remainder, probing/chaining, bounded lookups, and fixed capacity. No deletion or resizing; an empty probing bucket can end an unsuccessful lookup because there are no tombstones.
 
-The view projection hides the logical gap and displays the held key separately, preventing copied storage values from appearing as extra data. Full snapshots preserve deterministic rewind. Sorting Detective derives its before/after states and correct action from the tested engine, uses fixed cases, rotates answer positions, and awards points for correct reasoning rather than speed. Quiz answers and scores are not persisted yet. Algorithm-specific analysis is a trusted component slot within a shared lesson layout.
+The boss composes existing engines: sort [7, 2, 5], binary-search the sorted rail for crate 7, then peek/dequeue a FIFO launch queue. Incorrect choices leave state unchanged. Twenty gated moves lead to a saved badge.
 
-## Queue lessons
+## Browser persistence
 
-Queues and Circular Queues share one pure size-counted ring engine. Frozen state snapshots contain storage slots, head, next-insertion tail, and size; event results distinguish success, empty, and full. Head/tail advance modulo capacity, with all slots usable. No repeated shift is used. Each successful enqueue/dequeue copies slots for immutable teaching snapshots (O(C)), distinct from constant-time core slot/index operations.
+The SSR-safe progress store uses validated `algoquest.progress.v1` records, merges stored activity results before writes, and listens for cross-tab lesson-storage changes. Each lesson has a checkpoint discriminator to reject mismatched records. Scores and completion are preserved across replays; selected answer options are not stored. An unfinished experiment resumes from its first frame, while completed screens stay unlocked.
 
-The FIFO lesson shows logical waiting order. The circular lesson additionally shows physical slots and indices. A reducer stores at most 50 frames; navigation restores earlier snapshots, and a new action truncates the future branch. Capacity changes and resets create fresh state. Challenge questions derive their reference outcomes from the same engine. Public lesson data omits source paths; internal review notes retain lecture-page provenance.
+The boss has a separate validated `algoquest.boss.v1` store. Its restart preserves the earned badge. The dashboard reset affects only lesson storage. Browser site-data removal clears both. Neither store syncs between devices or origins; storage failures produce a playable visit-only state.
 
-## Search and divide-and-conquer traces
+## Presentation, accessibility, and hosting
 
-Binary Search uses inclusive low/high bounds and returns any matching occurrence. It refuses unsorted inputs instead of silently sorting them. Events share one frozen array copy; probe/narrow/found/not-found states support the existing player. O(log n) query cost is separated from O(n) input validation/copying and O(log n) retained step metadata.
+System fonts, original SVG artwork, and CSS keep the app independent of font/image services. The interface provides semantic landmarks, a skip link, visible keyboard focus, labelled controls, non-colour completion text, reduced-motion handling, and a visit-level motion toggle. Lesson shells use small viewport units with persistent navigation and internal scrolling where needed. Browser checks complement unit tests; they are not a full accessibility certification.
 
-Merge Sort uses zero-based half-open ranges and an explicit output buffer. Full-array snapshots change only when a merge commits, so partial output never falsely duplicates or loses items in the main array. Values carry original indices to demonstrate stable left-first tie handling. Every retained array/run/buffer is frozen. The underlying O(n log n) sort and O(n) auxiliary buffers are distinguished from the teaching trace's O(n² log n) upper bound. Both new activities derive their answers from the engines. Shared player controls are reused rather than duplicated.
+Next.js generates the pages and branded social images. Vercel hosts the site, linked to GitHub. There are no runtime AI calls, API secrets, accounts, database, or analytics. Original course documents remain outside tracked source. The latest verification and public-access requirements are recorded in the submission checklist.

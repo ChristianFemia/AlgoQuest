@@ -1,10 +1,7 @@
-# Next checkpoint: final verification and portfolio
+# Submission readiness
 
-All eight guided lessons are pushed, including the final six in `b4b6152`. The mission-control homepage and visual action feedback are pushed in `ae31970`. The final boss mission is pushed in `3b37d2d`. The balanced pastel homepage is pushed in `ef580ff`. The mission hub is pushed in `92a53f2`. The design polish pass is complete locally as of December 13, 2026; see `checkpoint-17.md`.
+Feature development is complete: eight guided lessons, browser-saved progress, Pip’s mission hub, the connected boss challenge, and the design polish/social previews are implemented. The last pushed feature commit is `dbdcb0c`.
 
-1. Review the design polish and social previews, then commit and push when requested.
-2. Verify production deployment, mobile layouts, keyboard access, reduced motion, navigation, and all lesson activities after deployment.
-3. Complete the required portfolio PDF: problem, design rationale, diagrams, algorithm complexity, trade-offs, tests, screenshots, limitations, reflection, and accessible demo/repository links.
-4. Confirm repository visibility for the assessor and prepare for the oral exam.
+The December 16 cleanup updates documentation, removes unused starter assets, corrects stale public-facing copy, and adds formatting to CI. See [the submission checklist](submission-checklist.md) for verification and remaining hand-in requirements.
 
-Additional topics and a standalone game catalogue remain optional; prioritize the submission PDF. No source originals are published.
+The owner is preparing the portfolio PDF separately. Repository visibility is public, verified December 16. Before the deadline: review the final PDF and its links, then submit that one PDF to Avenue to Learn. Further topics, accounts, and new game modes are outside the final submission scope.

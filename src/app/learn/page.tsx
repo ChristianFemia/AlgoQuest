@@ -11,14 +11,14 @@ export default function Learn() {
       <h1>Your learning path.</h1>
       <p className="page-intro">
         Build your intuition for sorting, data structures, and searching. Each
-        topic will bring together a lesson, an interactive experiment, a
-        challenge, and a quiz.
+        mission combines explanations, interactive experiments, challenges, and
+        a quiz.
       </p>
       <div className="notice">
-        <strong>A work in progress, with a clear direction.</strong>
+        <strong>Eight missions. One final boss.</strong>
         <p>
-          Eight modules are ready to explore, including Linear Search and Hash
-          Tables. Quiz and challenge progress saves on this browser.
+          Follow the lessons in order or choose a topic. Your place and best
+          scores save on this browser; every mission stays open.
         </p>
       </div>
       <ProgressOverview compact lessons={progressLessons} />

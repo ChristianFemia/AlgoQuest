@@ -8,4 +8,4 @@
 6. Validate algorithm correctness, challenge determinism, question correctness/schema, lesson registration, accessibility, lint, type checks, tests, and build.
 7. Provide a local preview and review summary. Commit, push, merge, and deployment require approval. Publishing any original source asset requires explicit permission.
 
-Current checkpoint defines the content contract only. Import parsing, published-route validation, and interactive lesson components will be completed as lessons are implemented.
+The content contract, published-route validation, guided lesson shells, and eight interactive lessons are implemented. New lessons should extend the existing flow/checkpoint registration and progress specs, with a complete engine-to-UI review before being marked published.

@@ -11,7 +11,7 @@ The sorted prefix grows by inserting each selected key into its correct place. T
 - `insert`: key inserted into the gap; prefix grows.
 - `complete`: final sorted output.
 
-All event objects, arrays, and the containing trace are frozen. During a shift, array snapshots contain temporary duplicates because the displaced key is held separately. The future visualizer must show that key and gap explicitly, rather than implying values were lost. `sortedPrefix` denotes a guaranteed sorted prefix, not a full record of which elements are finalized.
+All event objects, arrays, and the containing trace are frozen. During a shift, array snapshots contain temporary duplicates because the displaced key is held separately. The visualizer shows the held key and logical gap explicitly so temporary storage duplicates do not imply lost values. `sortedPrefix` denotes a guaranteed sorted prefix, not a full record of which elements are finalized.
 
 ## Counting convention
 
